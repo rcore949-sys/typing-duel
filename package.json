@@ -1,7 +1,7 @@
 {
   "name": "typing-duel",
-  "version": "2.0.0",
-  "description": "Online two-player typing duel with rematches, passage lengths and result analytics",
+  "version": "3.0.0",
+  "description": "Online typing duels with registered players, an open challenge board, win/loss records and a leaderboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

@@ -190,6 +190,64 @@
   .series b { color: var(--text); font-variant-numeric: tabular-nums; }
   .note { min-height: 1.4em; margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
 
+
+  /* ---------- Profile, tabs, challenges, leaderboard ---------- */
+  .prof-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .prof-head h2 { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .prof-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .avatar.big { --c: var(--you); width: 52px; height: 52px; font-size: 1.3rem; flex: none; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; font-family: var(--sans); }
+  .pill.good { color: #072a1b; background: var(--good); }
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 10px; }
+  .rec { padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border); }
+  .rec .k { display: block; color: var(--muted); font-size: 0.78rem; margin-bottom: 2px; }
+  .rec .v { font-family: var(--display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .rec .u { color: var(--muted); font-size: 0.78rem; margin-left: 3px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+  .tab { height: 40px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+  .tab:hover { color: var(--text); border-color: var(--border-strong); }
+  .tab[aria-selected="true"], .tab[aria-pressed="true"] { color: var(--text); border-color: var(--you); background: rgba(138, 164, 255, 0.12); }
+  .tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .segs button.seg-opt { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+  .segs button.seg-opt:hover:not(:disabled) { border-color: var(--border-strong); }
+  .segs button.seg-opt:disabled { opacity: 0.5; cursor: not-allowed; }
+  .segs button.seg-opt[aria-pressed="true"] { border-color: var(--you); background: rgba(138, 164, 255, 0.14); }
+  .segs button.seg-opt:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .sub { margin: 26px 0 10px; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+  .row .avatar { --c: var(--opp); }
+  .row .nm { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .row .nmt { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .meta { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .btns { display: flex; gap: 8px; }
+  .chip { flex: none; padding: 2px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; background: rgba(138, 164, 255, 0.16); color: var(--you); text-transform: capitalize; }
+  .row .pill { flex: none; }
+  .btn.sm { height: 38px; padding: 0 14px; border-radius: 10px; font-size: 0.9rem; }
+  .empty { padding: 18px; border: 1px dashed var(--border-strong); border-radius: 14px; color: var(--muted); text-align: center; font-size: 0.92rem; }
+  .mine { margin: 22px 0 0; padding: 16px; border-radius: 14px; border: 1px solid rgba(138, 164, 255, 0.4); background: rgba(138, 164, 255, 0.07); }
+  .mine h3 { margin: 0 0 2px; font-size: 1.02rem; }
+  .mine p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+  .mine .list:empty { display: none; }
+  .mine .btn-ghost.wd { margin-top: 12px; }
+  .toast { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: rgba(138, 164, 255, 0.1); border: 1px solid rgba(138, 164, 255, 0.3); color: var(--text); font-size: 0.92rem; }
+  .table-wrap { overflow-x: auto; margin-top: 6px; -webkit-overflow-scrolling: touch; }
+  table.board { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+  .board th { text-align: right; padding: 8px 10px; color: var(--muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+  .board td { text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .board th:nth-child(2), .board td:nth-child(2) { text-align: left; width: 100%; }
+  .board th:first-child, .board td:first-child { text-align: left; color: var(--muted); width: 1%; }
+  .board td.nmcell { max-width: 200px; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .board td.nmcell .pill { margin-left: 8px; }
+  .board .hot { color: var(--text); font-weight: 600; }
+  .board tr.me td { background: rgba(138, 164, 255, 0.1); }
+  .board tr.me td:first-child { border-radius: 10px 0 0 10px; }
+  .board tr.me td:last-child { border-radius: 0 10px 10px 0; }
+  .board tr.gap td { text-align: center; color: var(--dim); border-bottom: 0; padding: 4px; }
+  .board tr.top1 td:first-child { color: #ffd479; font-weight: 700; }
+  .board tr.top2 td:first-child { color: #cfd6e6; font-weight: 700; }
+  .board tr.top3 td:first-child { color: #e0a070; font-weight: 700; }
+
   @media (max-width: 560px) {
     .card { padding: 22px; border-radius: 16px; }
     .stage { padding: 20px 18px; }
@@ -221,34 +279,98 @@
 <main>
   <noscript><div class="card">Typing Duel needs JavaScript turned on to run.</div></noscript>
 
-  <!-- Lobby -->
-  <section id="lobby" class="view">
+  <!-- Register -->
+  <section id="register" class="view" hidden>
     <div class="card">
-      <h1>Settle it on the keyboard.</h1>
-      <p class="lede" id="lobbyText">Race one real opponent through the same passage, live. Every mistake has to be fixed before you can move on, so clean typing wins.</p>
-
+      <h1>Pick your name.</h1>
+      <p class="lede" id="regText">Choose the name everyone will see on challenges and on the leaderboard. Your wins, losses, streaks and best speed are saved to it.</p>
       <div class="field">
-        <label class="lab" for="name">Your name</label>
-        <input type="text" id="name" maxlength="16" placeholder="Player" autocomplete="off" spellcheck="false">
+        <label class="lab" for="regName">Your name</label>
+        <input type="text" id="regName" maxlength="16" placeholder="e.g. SpeedyAma" autocomplete="off" spellcheck="false">
       </div>
-
-      <fieldset id="lengthField">
-        <legend>Passage length</legend>
-        <div class="segs">
-          <label class="seg"><input type="radio" name="len" value="short"><span class="seg-opt"><b>Short</b><small>About 15 words</small></span></label>
-          <label class="seg"><input type="radio" name="len" value="medium" checked><span class="seg-opt"><b>Medium</b><small>About 30 words</small></span></label>
-          <label class="seg"><input type="radio" name="len" value="long"><span class="seg-opt"><b>Long</b><small>About 50 words</small></span></label>
-        </div>
-      </fieldset>
-
       <div class="actions">
-        <button class="btn btn-primary" id="joinBtn" type="button" hidden>Join the duel</button>
-        <button class="btn btn-primary" id="quickBtn" type="button">Find an opponent</button>
-        <button class="btn" id="createBtn" type="button">Challenge a friend</button>
+        <button class="btn btn-primary" id="regBtn" type="button">Register and play</button>
       </div>
-      <p class="pb" id="pb" hidden>Personal best <b id="pbVal"></b></p>
-      <div class="alert" id="lobbyError" role="alert" hidden></div>
+      <div class="alert" id="regError" role="alert" hidden></div>
+      <p class="rule">2 to 16 characters: letters, numbers, spaces, dots, dashes or underscores. Your account lives in this browser, so use the same one next time.</p>
+    </div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby" class="view" hidden>
+    <div class="card" id="profileCard">
+      <div class="prof-head">
+        <div class="avatar big" id="profAv">P</div>
+        <div>
+          <h2><span id="profName">Signing in...</span><span class="pill good" id="profUnbeaten" hidden>Unbeaten</span></h2>
+          <p id="profSub"></p>
+        </div>
+      </div>
+      <div class="rec-grid">
+        <div class="rec"><span class="k">Wins</span><span class="v" id="recWins">0</span></div>
+        <div class="rec"><span class="k">Losses</span><span class="v" id="recLosses">0</span></div>
+        <div class="rec"><span class="k">Win rate</span><span class="v" id="recRate">-</span></div>
+        <div class="rec"><span class="k">Win streak</span><span class="v" id="recStreak">0</span></div>
+        <div class="rec"><span class="k">Best streak</span><span class="v" id="recBestStreak">0</span></div>
+        <div class="rec"><span class="k">Top speed</span><span class="v" id="recBest">-</span><span class="u">WPM</span></div>
+      </div>
+    </div>
+
+    <div class="alert" id="lobbyError" role="alert" hidden></div>
+
+    <!-- Opened from a friend's invite link -->
+    <div class="card" id="invitePanel" hidden style="margin-top:18px">
+      <h2>You've been challenged.</h2>
+      <p class="lede">A friend sent you a typing duel. Join and the race starts straight away.</p>
+      <div class="actions"><button class="btn btn-primary" id="joinBtn" type="button">Join the duel</button></div>
+    </div>
+
+    <div class="tabs" id="tabsBar" role="tablist">
+      <button class="tab" id="tabArena" role="tab" type="button" aria-selected="true">Arena</button>
+      <button class="tab" id="tabBoard" role="tab" type="button" aria-selected="false">Leaderboard</button>
+    </div>
+
+    <div class="card" id="arenaPanel">
+      <h2>Who is up for a duel?</h2>
+      <p class="lede">Tap a passage length to tell everyone you are up for it. Players can click your challenge, and you choose who to race.</p>
+      <div class="toast" id="lobbyNote" role="status" hidden></div>
+      <div class="segs" id="lengthField">
+        <button type="button" class="seg-opt" data-len="short" data-desc="About 15 words" aria-pressed="false"><b>Short</b><small>About 15 words</small></button>
+        <button type="button" class="seg-opt" data-len="medium" data-desc="About 30 words" aria-pressed="false"><b>Medium</b><small>About 30 words</small></button>
+        <button type="button" class="seg-opt" data-len="long" data-desc="About 50 words" aria-pressed="false"><b>Long</b><small>About 50 words</small></button>
+      </div>
+
+      <div class="mine" id="minePanel" hidden>
+        <h3 id="mineTitle"></h3>
+        <p id="mineHint"></p>
+        <ul class="list" id="mineList"></ul>
+        <button class="btn btn-ghost sm wd" id="withdrawBtn" type="button">Withdraw my challenge</button>
+      </div>
+
+      <h3 class="sub">Open challenges <span id="openCount"></span></h3>
+      <ul class="list" id="challengeList"></ul>
+
+      <div class="actions" style="margin-top:24px">
+        <button class="btn" id="createBtn" type="button">Invite a friend with a link</button>
+      </div>
       <p class="rule">Tip: a red letter means a mistake. Press backspace to fix it, then carry on.</p>
+    </div>
+
+    <div class="card" id="boardPanel" hidden>
+      <h2>Leaderboard</h2>
+      <p class="lede" style="margin-bottom:14px">The fastest typists, plus the best records. Speed counts when you win a duel or finish at least 90% of the passage.</p>
+      <div class="tabs" style="margin-top:0">
+        <button class="tab" type="button" data-by="wpm" aria-pressed="true">Fastest</button>
+        <button class="tab" type="button" data-by="wins" aria-pressed="false">Most wins</button>
+        <button class="tab" type="button" data-by="streak" aria-pressed="false">Best streak</button>
+      </div>
+      <div class="table-wrap">
+        <table class="board" id="boardTable">
+          <thead><tr><th>#</th><th>Player</th><th>Best WPM</th><th>Wins</th><th>Losses</th><th>Win %</th><th>Streak</th><th>Best streak</th></tr></thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="boardNote"></p>
     </div>
   </section>
 
@@ -312,6 +434,7 @@
         <div id="chart"></div>
       </div>
       <p class="series" id="series"></p>
+      <p class="series" id="recordLine"></p>
       <div class="actions">
         <button class="btn btn-primary" id="rematchBtn" type="button">Rematch</button>
         <button class="btn btn-ghost" id="lobbyBtn" type="button">Back to lobby</button>
@@ -325,8 +448,8 @@
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const VIEWS = ["lobby", "waiting", "race", "result"];
-  const invite = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const VIEWS = ["register", "lobby", "waiting", "race", "result"];
+  let invite = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
   const LEN_LABEL = { short: "short", medium: "medium", long: "long" };
 
   const LS = {
@@ -377,7 +500,11 @@
   let ws = null, connected = false, retry = 0, wake = false;
   let reconnectTimer = null, wakeTimer = null, pingTimer = null, pendingTimer = null;
   let rtt = null, online = 0, pending = false;
-  let phase = "lobby"; // lobby | waiting | countdown | racing | result
+  let phase = "lobby"; // register | lobby | waiting | countdown | racing | result
+  let profile = null, halted = false;
+  let lobbyData = { challenges: [], mine: null, requested: null };
+  let tab = "arena", boardBy = "wpm", boardTimer = null, noteTimer = null;
+  const HALT_MSG = "Typing Duel is open in another tab. Reload this page to play here instead.";
 
   let text = "", chars = [], st = null, isSpace = [];
   let typedLen = 0, correctLen = 0, sent = 0, totalKeys = 0, errorKeys = 0;
@@ -394,7 +521,7 @@
   const caret = $("caret");
 
   // ---------- Views ----------
-  const TITLES = { lobby: "Typing Duel", waiting: "Waiting - Typing Duel", countdown: "Get ready - Typing Duel", racing: "Race! - Typing Duel", result: "Results - Typing Duel" };
+  const TITLES = { register: "Join - Typing Duel", lobby: "Typing Duel", waiting: "Waiting - Typing Duel", countdown: "Get ready - Typing Duel", racing: "Race! - Typing Duel", result: "Results - Typing Duel" };
   function setPhase(p) {
     phase = p;
     const view = p === "countdown" || p === "racing" ? "race" : p;
@@ -417,9 +544,10 @@
   function goLobby(message) {
     stopRace();
     pending = false;
-    setPhase("lobby");
+    setPhase(profile ? "lobby" : "register");
     showLobbyError(message || "");
-    refreshPb();
+    send({ type: "lobby" });
+    if (tab === "board") loadBoard();
   }
 
   function showLobbyError(message) {
@@ -429,12 +557,13 @@
   }
 
   function updateButtons() {
-    const can = connected && !pending;
-    $("quickBtn").disabled = !can;
+    const can = connected && !pending && !halted && !!profile;
     $("createBtn").disabled = !can;
     $("joinBtn").disabled = !can;
-    $("quickBtn").textContent = !connected ? "Connecting..." : "Find an opponent";
     $("joinBtn").textContent = !connected ? "Connecting..." : "Join the duel";
+    $("regBtn").disabled = !connected || pending || halted;
+    $("regBtn").textContent = !connected ? "Connecting..." : "Register and play";
+    document.querySelectorAll("[data-len]").forEach((b) => { b.disabled = !can; });
   }
 
   function setPending() {
@@ -453,7 +582,10 @@
   function renderStatus() {
     const dot = $("dot");
     const label = $("statusText");
-    if (connected) {
+    if (halted) {
+      dot.className = "dot";
+      label.textContent = "Open in another tab";
+    } else if (connected) {
       dot.className = "dot ok";
       if (rtt === null || online < 1) label.textContent = "Online";
       else label.textContent = rtt + " ms \u00b7 " + online + (online === 1 ? " player" : " players") + " online";
@@ -484,6 +616,7 @@
       clearTimeout(wakeTimer);
       startPing();
       renderStatus();
+      authenticate();
     });
     sock.addEventListener("message", (e) => {
       let m;
@@ -496,7 +629,9 @@
       connected = false; rtt = null;
       stopPing();
       clearPending();
-      if (was && phase !== "lobby") goLobby("Connection lost. Reconnecting automatically...");
+      lobbyData = { challenges: [], mine: null, requested: null };
+      renderArena();
+      if (was && phase !== "lobby" && phase !== "register") goLobby(halted ? HALT_MSG : "Connection lost. Reconnecting automatically...");
       scheduleReconnect();
       renderStatus();
     });
@@ -504,6 +639,7 @@
   }
 
   function scheduleReconnect() {
+    if (halted) return;
     retry += 1;
     clearTimeout(reconnectTimer);
     reconnectTimer = setTimeout(openSocket, Math.min(700 * retry, 5000));
@@ -527,6 +663,50 @@
       case "pong":
         rtt = Math.max(1, Math.round(performance.now() - m.t));
         online = m.online || online;
+        renderStatus();
+        break;
+      case "welcome":
+        profile = m.profile;
+        if (phase === "register") setPhase("lobby");
+        renderProfile(); renderArena(); updateButtons();
+        if (tab === "board") loadBoard();
+        break;
+      case "registered":
+        clearPending();
+        LS.set("duelToken", m.token);
+        profile = m.profile;
+        $("regError").hidden = true;
+        setPhase("lobby");
+        renderProfile(); renderArena(); updateButtons();
+        break;
+      case "need_register":
+        LS.set("duelToken", "");
+        profile = null;
+        showRegister();
+        break;
+      case "register_error":
+        clearPending();
+        $("regError").textContent = m.message;
+        $("regError").hidden = false;
+        break;
+      case "lobby":
+        lobbyData = m;
+        if (m.online) online = m.online;
+        renderArena();
+        break;
+      case "profile":
+        profile = m.profile;
+        renderProfile();
+        break;
+      case "notice":
+        showNote(m.message);
+        break;
+      case "leaderboard":
+        renderBoard(m);
+        break;
+      case "replaced":
+        halted = true;
+        if (phase !== "lobby") goLobby(HALT_MSG); else showLobbyError(HALT_MSG);
         renderStatus();
         break;
       case "waiting":
@@ -557,7 +737,7 @@
           oppLeft = true;
           renderRematch();
         } else if (phase === "countdown" || phase === "racing") {
-          goLobby(oppName + " left the duel. Start a new one whenever you like.");
+          goLobby(m.forfeit ? oppName + " left mid-race, so the win is yours." : oppName + " left the duel. Start a new one whenever you like.");
         }
         break;
       case "error":
@@ -670,7 +850,7 @@
     text = m.text;
     oppName = m.opponent;
     round = m.round || 1;
-    myName = currentName();
+    myName = profile ? profile.name : "Player";
     sent = 0; typedLen = 0; correctLen = 0; totalKeys = 0; errorKeys = 0; oppPos = 0;
     samples = []; lastSample = 0;
     oppLeft = false; rematchAsked = false; oppAsked = false;
@@ -813,10 +993,13 @@
     $("legendOpp").textContent = oppName;
     $("series").innerHTML = "Series score <b>" + m.score.you + " - " + m.score.opp + "</b> after " + m.round + (m.round === 1 ? " round" : " rounds");
 
-    const best = parseInt(LS.get("duelBest", "0"), 10) || 0;
-    const isBest = won && m.you.wpm > best;
-    if (isBest) LS.set("duelBest", String(m.you.wpm));
-    $("pbBadge").hidden = !isBest;
+    if (m.profile) { profile = m.profile; renderProfile(); }
+    $("pbBadge").hidden = !m.newBest;
+    $("recordLine").innerHTML = "";
+    if (profile) {
+      const t = "Your record <b>" + profile.wins + "W " + profile.losses + "L</b> \u00b7 win streak <b>" + profile.streak + "</b> \u00b7 best streak <b>" + profile.bestStreak + "</b>" + (profile.unbeaten ? " \u00b7 still unbeaten" : "");
+      $("recordLine").innerHTML = t;
+    }
 
     drawChart();
     rematchAsked = false; oppAsked = false; oppLeft = false;
@@ -864,42 +1047,212 @@
   }
 
   // ---------- Lobby controls ----------
-  function currentName() {
-    const n = $("name").value.trim().slice(0, 16) || "Player";
-    LS.set("duelName", n);
-    return n;
+  function h(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
   }
-  function currentLength() {
-    const el = document.querySelector('input[name="len"]:checked');
-    return el ? el.value : "medium";
+  function authenticate() {
+    const tok = LS.get("duelToken", "");
+    if (tok) send({ type: "hello", token: tok });
+    else if (!profile) showRegister();
   }
-  function refreshPb() {
-    const best = parseInt(LS.get("duelBest", "0"), 10) || 0;
-    $("pb").hidden = !best;
-    $("pbVal").textContent = best + " WPM";
+  function showRegister() {
+    profile = null;
+    setPhase("register");
+    try { $("regName").focus(); } catch {}
+  }
+  function showNote(text) {
+    const el = $("lobbyNote");
+    el.textContent = text || "";
+    el.hidden = !text;
+    clearTimeout(noteTimer);
+    if (text) noteTimer = setTimeout(() => { el.hidden = true; }, 6000);
   }
 
-  $("name").value = LS.get("duelName", "");
-  const radio = document.querySelector('input[name="len"][value="' + selectedLength + '"]');
-  if (radio) radio.checked = true;
-  document.querySelectorAll('input[name="len"]').forEach((r) => r.addEventListener("change", () => LS.set("duelLen", currentLength())));
+  function renderProfile() {
+    if (!profile) { $("profName").textContent = "Signing in..."; return; }
+    const games = profile.wins + profile.losses;
+    $("profName").textContent = profile.name;
+    $("profAv").textContent = profile.name.charAt(0).toUpperCase();
+    $("profUnbeaten").hidden = !profile.unbeaten;
+    $("profSub").textContent = games ? games + (games === 1 ? " race played" : " races played") : "No races yet. Tap a length below to get started.";
+    $("recWins").textContent = profile.wins;
+    $("recLosses").textContent = profile.losses;
+    $("recRate").textContent = games ? profile.winRate + "%" : "-";
+    $("recStreak").textContent = profile.streak;
+    $("recBestStreak").textContent = profile.bestStreak;
+    $("recBest").textContent = profile.bestWpm || "-";
+  }
 
-  $("quickBtn").addEventListener("click", () => {
-    Sound.unlock(); showLobbyError(""); setPending();
-    send({ type: "quick", name: currentName(), length: currentLength() });
-  });
+  function recLine(p) {
+    const g = p.wins + p.losses;
+    if (!g) return "New player";
+    return p.wins + "W " + p.losses + "L" + (p.streak >= 2 ? " \u00b7 " + p.streak + " in a row" : "") + (p.bestWpm ? " \u00b7 best " + p.bestWpm + " WPM" : "");
+  }
+  function mkBtn(label, cls, fn) {
+    const b = h("button", "btn sm " + cls, label);
+    b.type = "button";
+    b.disabled = !connected;
+    b.addEventListener("click", () => { Sound.unlock(); fn(); });
+    return b;
+  }
+  function playerRow(p, btns, len) {
+    const li = h("li", "row");
+    li.appendChild(h("div", "avatar", p.name.charAt(0).toUpperCase()));
+    const mid = h("div");
+    mid.style.minWidth = "0";
+    const nm = h("div", "nm");
+    nm.appendChild(h("span", "nmt", p.name));
+    if (len) nm.appendChild(h("span", "chip", len));
+    if (p.unbeaten) nm.appendChild(h("span", "pill good", "Unbeaten"));
+    mid.appendChild(nm);
+    mid.appendChild(h("div", "meta", recLine(p)));
+    li.appendChild(mid);
+    const box = h("div", "btns");
+    btns.forEach((x) => box.appendChild(x));
+    li.appendChild(box);
+    return li;
+  }
+
+  function renderArena() {
+    const mine = lobbyData.mine;
+    document.querySelectorAll("[data-len]").forEach((b) => {
+      const on = !!mine && b.dataset.len === mine.length;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector("small").textContent = on ? "You're up. Tap to withdraw" : b.dataset.desc;
+    });
+
+    const mp = $("minePanel");
+    mp.hidden = !mine;
+    if (mine) {
+      const list = $("mineList");
+      list.replaceChildren();
+      const n = mine.requests.length;
+      $("mineTitle").textContent = "You are up for a " + mine.length + " duel";
+      $("mineHint").textContent = n === 0
+        ? "Waiting for someone to click your challenge. Everyone in the lobby can see it."
+        : n === 1 ? "1 player wants to race you. Accept to start the duel." : n + " players want to race you. Pick one to start the duel.";
+      mine.requests.forEach((p) => {
+        list.appendChild(playerRow(p, [
+          mkBtn("Accept", "btn-primary", () => send({ type: "accept", id: p.id })),
+          mkBtn("Decline", "btn-ghost", () => send({ type: "decline", id: p.id })),
+        ]));
+      });
+    }
+
+    const list = $("challengeList");
+    list.replaceChildren();
+    const cs = lobbyData.challenges || [];
+    $("openCount").textContent = cs.length ? "(" + cs.length + ")" : "";
+    if (!cs.length) {
+      const li = h("li", "empty", "Nobody else is up for a duel right now. Tap a length above and you will show up here for everyone.");
+      list.appendChild(li);
+    }
+    cs.forEach((c) => {
+      const asked = lobbyData.requested === c.id;
+      const btn = asked
+        ? mkBtn("Waiting. Cancel", "btn-ghost", () => send({ type: "unrequest" }))
+        : mkBtn("Challenge", "btn-primary", () => { showLobbyError(""); send({ type: "request", id: c.id }); });
+      list.appendChild(playerRow(c.player, [btn], c.length));
+    });
+  }
+
+  // ----- Tabs and leaderboard -----
+  function applyTab() {
+    const inviteMode = !!invite;
+    $("tabsBar").hidden = inviteMode;
+    $("invitePanel").hidden = !inviteMode;
+    $("arenaPanel").hidden = inviteMode || tab !== "arena";
+    $("boardPanel").hidden = inviteMode || tab !== "board";
+    $("tabArena").setAttribute("aria-selected", tab === "arena" ? "true" : "false");
+    $("tabBoard").setAttribute("aria-selected", tab === "board" ? "true" : "false");
+    clearInterval(boardTimer);
+    boardTimer = null;
+    if (tab === "board" && !inviteMode) {
+      loadBoard();
+      boardTimer = setInterval(() => { if (phase === "lobby" && connected) loadBoard(); }, 15000);
+    }
+  }
+  function loadBoard() { send({ type: "leaderboard", by: boardBy }); }
+  $("tabArena").addEventListener("click", () => { tab = "arena"; applyTab(); });
+  $("tabBoard").addEventListener("click", () => { tab = "board"; applyTab(); });
+  document.querySelectorAll("[data-by]").forEach((b) => b.addEventListener("click", () => {
+    boardBy = b.dataset.by;
+    document.querySelectorAll("[data-by]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    loadBoard();
+  }));
+
+  function renderBoard(m) {
+    if (m.by !== boardBy) return;
+    const body = $("boardBody");
+    body.replaceChildren();
+    const hot = { wpm: 2, wins: 3, streak: 7 }[boardBy]; // column index (0-based) of the sorted stat
+    const addRow = (r) => {
+      const tr = h("tr");
+      if (r.me) tr.classList.add("me");
+      if (r.rank <= 3 && !r.outside) tr.classList.add("top" + r.rank);
+      const cells = [
+        String(r.rank),
+        r.name + (r.me ? " (you)" : ""),
+        r.bestWpm || "-",
+        r.wins,
+        r.losses,
+        r.games ? r.winRate + "%" : "-",
+        r.streak,
+        r.bestStreak,
+      ];
+      cells.forEach((v, i) => {
+        const td = h("td", i === 1 ? "nmcell" : "", String(v));
+        if (i === hot) td.classList.add("hot");
+        if (i === 1 && r.unbeaten) td.appendChild(h("span", "pill good", "Unbeaten"));
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    };
+    m.rows.forEach((r) => {
+      if (r.outside) {
+        const gap = h("tr", "gap");
+        const td = h("td", "", "...");
+        td.colSpan = 8;
+        gap.appendChild(td);
+        body.appendChild(gap);
+      }
+      addRow(r);
+    });
+    $("boardNote").textContent = m.total
+      ? m.total + (m.total === 1 ? " ranked player" : " ranked players") + ". Updates every few seconds."
+      : "Nobody is ranked yet. Win a duel to put the first name on the board.";
+  }
+
+  // ----- Buttons -----
+  document.querySelectorAll("[data-len]").forEach((b) => b.addEventListener("click", () => {
+    if (!connected || !profile) return;
+    Sound.unlock(); showLobbyError(""); showNote("");
+    const len = b.dataset.len;
+    LS.set("duelLen", len);
+    if (lobbyData.mine && lobbyData.mine.length === len) send({ type: "withdraw" });
+    else send({ type: "post", length: len });
+  }));
+  $("withdrawBtn").addEventListener("click", () => send({ type: "withdraw" }));
+
   $("createBtn").addEventListener("click", () => {
     Sound.unlock(); showLobbyError(""); setPending();
-    send({ type: "create", name: currentName(), length: currentLength() });
+    const len = lobbyData.mine ? lobbyData.mine.length : LS.get("duelLen", "medium");
+    send({ type: "create", length: len });
   });
   $("joinBtn").addEventListener("click", () => {
     Sound.unlock(); showLobbyError(""); setPending();
-    send({ type: "join", code: invite, name: currentName() });
+    send({ type: "join", code: invite });
   });
-  $("name").addEventListener("keydown", (e) => {
-    if (e.key !== "Enter") return;
-    (invite ? $("joinBtn") : $("quickBtn")).click();
+
+  $("regBtn").addEventListener("click", () => {
+    Sound.unlock(); $("regError").hidden = true; setPending();
+    send({ type: "register", name: $("regName").value });
   });
+  $("regName").addEventListener("keydown", (e) => { if (e.key === "Enter") $("regBtn").click(); });
+
   $("cancelBtn").addEventListener("click", () => { send({ type: "leave" }); goLobby(""); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && phase === "waiting") $("cancelBtn").click(); });
 
@@ -927,8 +1280,8 @@
     send({ type: "leave" });
     if (invite) {
       try { history.replaceState(null, "", location.pathname); } catch {}
-      $("joinBtn").hidden = true; $("quickBtn").hidden = false; $("createBtn").hidden = false;
-      $("lengthField").hidden = false;
+      invite = "";
+      applyTab();
     }
     goLobby("");
   });
@@ -957,17 +1310,12 @@
     document.fonts.ready.then(() => { if (phase === "countdown" || phase === "racing") { measure(); placeCaret(typedLen); } });
   }
 
-  // ---------- Invite link on load ----------
-  if (invite) {
-    $("joinBtn").hidden = false;
-    $("quickBtn").hidden = true;
-    $("createBtn").hidden = true;
-    $("lengthField").hidden = true;
-    $("lobbyText").textContent = "A friend challenged you to a typing duel. Enter your name and join the race.";
-  }
-
-  refreshPb();
-  setPhase("lobby");
+  // ---------- Start ----------
+  if (invite) $("regText").textContent = "A friend challenged you to a typing duel. Pick a name to join the race. Your wins, losses and best speed are saved to it.";
+  applyTab();
+  renderProfile();
+  renderArena();
+  setPhase(LS.get("duelToken", "") ? "lobby" : "register");
   renderStatus();
   openSocket();
 })();
