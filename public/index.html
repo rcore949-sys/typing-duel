@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090c13">
+<title>Typing Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090c13;
+    --surface: #111726;
+    --surface-2: #161d30;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #e8ecf4;
+    --muted: #8993a8;
+    --dim: #4b566d;
+    --you: #8aa4ff;
+    --opp: #ff9a76;
+    --bad: #ff5c7a;
+    --good: #5be2a5;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 520px at 10% -12%, rgba(138, 164, 255, 0.11), transparent 60%),
+      radial-gradient(800px 520px at 100% -5%, rgba(255, 154, 118, 0.08), transparent 55%);
+    background-attachment: fixed;
+    color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* ---------- Header ---------- */
+  .top { max-width: 940px; margin: 0 auto; padding: 18px 20px 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 30px; height: 30px; }
+  .wordmark { font-family: var(--display); font-size: 1.25rem; letter-spacing: -0.01em; }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 0;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-btn[aria-pressed="false"] .waves { display: none; }
+  .icon-btn[aria-pressed="true"] .slash { display: none; }
+  .status {
+    display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex: none; }
+  .dot.ok { background: var(--good); box-shadow: 0 0 0 3px rgba(91, 226, 165, 0.18); }
+  .dot.wait { background: var(--opp); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 940px; margin: 0 auto; padding: 20px 20px 56px; }
+  .view.enter { animation: viewIn 0.28s ease-out; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .card {
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border); border-radius: 18px; padding: 32px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  }
+  .card.center { text-align: center; display: flex; flex-direction: column; align-items: center; padding: 48px 28px; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 24px; max-width: 52ch; }
+  .center .lede { margin-left: auto; margin-right: auto; }
+
+  /* ---------- Form ---------- */
+  .field { margin-bottom: 22px; }
+  label.lab, legend { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; padding: 0; }
+  input[type="text"] {
+    width: 100%; max-width: 340px; height: 46px; padding: 0 14px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: rgba(0, 0, 0, 0.25); color: var(--text);
+    font: inherit; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--you); box-shadow: 0 0 0 3px rgba(138, 164, 255, 0.22); }
+  fieldset { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
+  .segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+  .seg { position: relative; display: block; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg-opt {
+    display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border); transition: border-color 0.15s, background 0.15s;
+  }
+  .seg-opt b { font-weight: 600; }
+  .seg-opt small { color: var(--muted); font-size: 0.78rem; }
+  .seg:hover .seg-opt { border-color: var(--border-strong); }
+  .seg input:checked + .seg-opt { border-color: var(--you); background: rgba(138, 164, 255, 0.12); }
+  .seg input:focus-visible + .seg-opt { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px;
+    border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+    transition: transform 0.08s, filter 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.3); }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(180deg, #a3b7ff, #7f9bff); border-color: #7f9bff; color: #0a1330; }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.06); border-color: #a3b7ff; }
+  .btn-ghost { background: transparent; }
+  .btn:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .pb { margin: 20px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .pb b { color: var(--text); font-weight: 600; }
+  .alert { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: rgba(255, 92, 122, 0.1); border: 1px solid rgba(255, 92, 122, 0.35); color: #ffb3c0; font-size: 0.92rem; }
+  .rule { margin: 22px 0 0; color: var(--dim); font-size: 0.85rem; }
+
+  /* ---------- Waiting ---------- */
+  .spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--border-strong); border-top-color: var(--you); animation: spin 0.9s linear infinite; margin-bottom: 22px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .invite { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 560px; margin: 0 0 22px; }
+  .invite input { flex: 1 1 260px; max-width: none; font-family: var(--mono); font-size: 0.85rem; }
+  .invite .btn { height: 46px; }
+
+  /* ---------- Lanes ---------- */
+  .lanes { display: grid; gap: 10px; margin-bottom: 18px; }
+  .lane { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+  .lane.you { --c: var(--you); }
+  .lane.opp { --c: var(--opp); }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; color: #0a1020; background: var(--c); }
+  .lane-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 10px; }
+  .who { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lane-stat { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .track { position: relative; height: 8px; border-radius: 99px; background: rgba(0, 0, 0, 0.35); }
+  .fill { position: absolute; inset: 0; border-radius: 99px; background: var(--c); opacity: 0.4; transform-origin: left center; transform: scaleX(0); transition: transform 0.12s linear; will-change: transform; }
+  .marker { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06), 0 0 14px var(--c); transform: translate3d(0, -50%, 0); transition: transform 0.12s linear; will-change: transform; }
+
+  /* ---------- Passage ---------- */
+  .stage { position: relative; padding: 30px 30px 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); cursor: text; }
+  .passage {
+    position: relative; font-family: var(--mono); font-size: clamp(1.05rem, 2.5vw, 1.45rem); line-height: 2;
+    color: var(--dim); user-select: none; -webkit-user-select: none; transition: filter 0.2s, opacity 0.2s;
+  }
+  .word { display: inline-block; white-space: pre; }
+  .ch.ok { color: var(--text); }
+  .ch.bad { color: var(--bad); background: rgba(255, 92, 122, 0.16); border-radius: 3px; }
+  .caret { position: absolute; left: 0; top: 0; width: 2px; height: 1.6em; background: var(--you); border-radius: 2px; transform: translate3d(0, 0, 0); transition: transform 0.09s ease-out; pointer-events: none; will-change: transform; animation: blink 1.1s steps(1) infinite; }
+  .stage.typing .caret { animation: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .count {
+    position: absolute; inset: 0; display: grid; place-items: center; z-index: 3; pointer-events: none;
+    font-family: var(--display); font-weight: 600; font-size: clamp(4rem, 14vw, 7rem); color: var(--text);
+    text-shadow: 0 6px 40px rgba(138, 164, 255, 0.5);
+  }
+  .count.pop { animation: pop 0.55s ease-out; }
+  .stage.waiting-start .passage { filter: blur(5px); opacity: 0.55; }
+  @keyframes pop { from { transform: scale(0.6); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); } }
+  .blur-hint { position: absolute; inset: 0; z-index: 2; display: none; place-items: center; background: rgba(9, 12, 19, 0.7); border-radius: 18px; color: var(--text); font-weight: 600; }
+  .stage.blurred .blur-hint { display: grid; }
+  .hidden-input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; left: 0; top: 0; font-size: 16px; }
+  .race-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Result ---------- */
+  .res-head { margin-bottom: 22px; }
+  .badge { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; color: #072a1b; background: var(--good); }
+  .res-win h2 { color: var(--good); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat-card { padding: 16px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border); }
+  .stat-card .k { display: block; color: var(--muted); font-size: 0.82rem; margin-bottom: 4px; }
+  .stat-card .v { font-family: var(--display); font-weight: 600; font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat-card .u { color: var(--muted); font-size: 0.82rem; margin-left: 4px; }
+  .vs { display: grid; gap: 8px; margin-bottom: 18px; }
+  .vs-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border); }
+  .vs-row .swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .vs-row .nm { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vs-row .val { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+  .chart-wrap { margin-bottom: 18px; padding: 14px 14px 8px; border-radius: 14px; background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border); }
+  .chart-wrap h3 { margin: 0 0 6px 4px; font-size: 0.85rem; font-weight: 500; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .legend span { margin-left: 12px; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; }
+  .series { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+  .series b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .note { min-height: 1.4em; margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 560px) {
+    .card { padding: 22px; border-radius: 16px; }
+    .stage { padding: 20px 18px; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat-card { padding: 12px; }
+    .stat-card .v { font-size: 1.6rem; }
+    .status span:last-child { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+    .top { padding-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="8" fill="#8aa4ff"/><circle cx="21" cy="16" r="8" fill="#ff9a76" fill-opacity="0.9"/><path d="M16 9.3a8 8 0 010 13.4 8 8 0 010-13.4z" fill="#090c13"/></svg>
+    <span class="wordmark">Typing Duel</span>
+  </div>
+  <div class="top-right">
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="waves" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg>
+    </button>
+    <div class="status" id="status" role="status"><span class="dot" id="dot"></span><span id="statusText">Connecting...</span></div>
+  </div>
+</header>
+
+<main>
+  <noscript><div class="card">Typing Duel needs JavaScript turned on to run.</div></noscript>
+
+  <!-- Lobby -->
+  <section id="lobby" class="view">
+    <div class="card">
+      <h1>Settle it on the keyboard.</h1>
+      <p class="lede" id="lobbyText">Race one real opponent through the same passage, live. Every mistake has to be fixed before you can move on, so clean typing wins.</p>
+
+      <div class="field">
+        <label class="lab" for="name">Your name</label>
+        <input type="text" id="name" maxlength="16" placeholder="Player" autocomplete="off" spellcheck="false">
+      </div>
+
+      <fieldset id="lengthField">
+        <legend>Passage length</legend>
+        <div class="segs">
+          <label class="seg"><input type="radio" name="len" value="short"><span class="seg-opt"><b>Short</b><small>About 15 words</small></span></label>
+          <label class="seg"><input type="radio" name="len" value="medium" checked><span class="seg-opt"><b>Medium</b><small>About 30 words</small></span></label>
+          <label class="seg"><input type="radio" name="len" value="long"><span class="seg-opt"><b>Long</b><small>About 50 words</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="joinBtn" type="button" hidden>Join the duel</button>
+        <button class="btn btn-primary" id="quickBtn" type="button">Find an opponent</button>
+        <button class="btn" id="createBtn" type="button">Challenge a friend</button>
+      </div>
+      <p class="pb" id="pb" hidden>Personal best <b id="pbVal"></b></p>
+      <div class="alert" id="lobbyError" role="alert" hidden></div>
+      <p class="rule">Tip: a red letter means a mistake. Press backspace to fix it, then carry on.</p>
+    </div>
+  </section>
+
+  <!-- Waiting -->
+  <section id="waiting" class="view" hidden>
+    <div class="card center">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="waitTitle">Finding an opponent</h2>
+      <p class="lede" id="waitText"></p>
+      <div class="invite" id="inviteBox" hidden>
+        <input type="text" id="inviteLink" readonly aria-label="Invite link">
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy link</button>
+        <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Race -->
+  <section id="race" class="view" hidden>
+    <div class="lanes">
+      <div class="lane you" id="laneYou">
+        <div class="avatar" id="avYou">Y</div>
+        <div><div class="lane-top"><span class="who" id="youName">You</span><span class="lane-stat" id="youStat">0 WPM</span></div>
+        <div class="track"><div class="fill"></div><div class="marker"></div></div></div>
+      </div>
+      <div class="lane opp" id="laneOpp">
+        <div class="avatar" id="avOpp">O</div>
+        <div><div class="lane-top"><span class="who" id="oppName">Opponent</span><span class="lane-stat" id="oppStat">0 WPM</span></div>
+        <div class="track"><div class="fill"></div><div class="marker"></div></div></div>
+      </div>
+    </div>
+    <div class="stage waiting-start" id="stage">
+      <div class="count" id="count" aria-live="assertive"></div>
+      <div class="passage" id="passage"><span class="caret" id="caret"></span></div>
+      <div class="blur-hint">Click here to keep typing</div>
+      <input class="hidden-input" id="typer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the passage here">
+    </div>
+    <div class="race-foot"><span id="roundInfo"></span><span id="accLive"></span></div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="view" hidden>
+    <div class="card" id="resCard">
+      <div class="res-head">
+        <span class="badge" id="pbBadge" hidden>New personal best</span>
+        <h2 id="resTitle"></h2>
+        <p class="lede" id="resSub" style="margin-bottom:0"></p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span class="k">Speed</span><span class="v" id="sWpm">0</span><span class="u">WPM</span></div>
+        <div class="stat-card"><span class="k">Accuracy</span><span class="v" id="sAcc">0</span><span class="u">%</span></div>
+        <div class="stat-card"><span class="k">Time</span><span class="v" id="sTime">0</span><span class="u">sec</span></div>
+      </div>
+      <div class="vs">
+        <div class="vs-row"><span class="swatch" style="background:var(--you)"></span><span class="nm" id="vsYouName"></span><span class="val" id="vsYouVal"></span></div>
+        <div class="vs-row"><span class="swatch" style="background:var(--opp)"></span><span class="nm" id="vsOppName"></span><span class="val" id="vsOppVal"></span></div>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <h3><span>Speed over time</span><span class="legend"><span><i style="background:var(--you)"></i>You</span><span><i style="background:var(--opp)"></i><em id="legendOpp" style="font-style:normal"></em></span></span></h3>
+        <div id="chart"></div>
+      </div>
+      <p class="series" id="series"></p>
+      <div class="actions">
+        <button class="btn btn-primary" id="rematchBtn" type="button">Rematch</button>
+        <button class="btn btn-ghost" id="lobbyBtn" type="button">Back to lobby</button>
+      </div>
+      <p class="note" id="rematchNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const VIEWS = ["lobby", "waiting", "race", "result"];
+  const invite = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const LEN_LABEL = { short: "short", medium: "medium", long: "long" };
+
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  // ---------- Sound ----------
+  const Sound = (function () {
+    let ctx = null;
+    let on = LS.get("duelSound", "1") !== "0";
+    function ensure() {
+      if (!ctx) {
+        try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; }
+      }
+      if (ctx && ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function tone(freq, dur, type, gain, delay) {
+      if (!on) return;
+      const c = ensure();
+      if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.02);
+    }
+    return {
+      isOn: () => on,
+      toggle() { on = !on; LS.set("duelSound", on ? "1" : "0"); if (on) tone(660, 0.08, "sine", 0.05); return on; },
+      unlock() { ensure(); },
+      tick() { tone(1500, 0.025, "square", 0.012); },
+      error() { tone(150, 0.1, "sawtooth", 0.035); },
+      count() { tone(520, 0.12, "sine", 0.07); },
+      go() { tone(880, 0.22, "sine", 0.08); },
+      win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, "triangle", 0.07, i * 0.1)); },
+      lose() { tone(330, 0.2, "triangle", 0.06); tone(262, 0.32, "triangle", 0.06, 0.18); },
+    };
+  })();
+
+  // ---------- State ----------
+  let ws = null, connected = false, retry = 0, wake = false;
+  let reconnectTimer = null, wakeTimer = null, pingTimer = null, pendingTimer = null;
+  let rtt = null, online = 0, pending = false;
+  let phase = "lobby"; // lobby | waiting | countdown | racing | result
+
+  let text = "", chars = [], st = null, isSpace = [];
+  let typedLen = 0, correctLen = 0, sent = 0, totalKeys = 0, errorKeys = 0;
+  let startTime = 0, tickTimer = null, countTimer = null, goTimer = null, sendQueued = false;
+  let samples = [], lastSample = 0, oppPos = 0, trackW = 0;
+  const laneF = { you: 0, opp: 0 };
+  let myName = "Player", oppName = "Opponent", round = 1;
+  let oppLeft = false, rematchAsked = false, oppAsked = false;
+  let selectedLength = LS.get("duelLen", "medium");
+
+  const typer = $("typer");
+  const stage = $("stage");
+  const passage = $("passage");
+  const caret = $("caret");
+
+  // ---------- Views ----------
+  const TITLES = { lobby: "Typing Duel", waiting: "Waiting - Typing Duel", countdown: "Get ready - Typing Duel", racing: "Race! - Typing Duel", result: "Results - Typing Duel" };
+  function setPhase(p) {
+    phase = p;
+    const view = p === "countdown" || p === "racing" ? "race" : p;
+    VIEWS.forEach((v) => {
+      const el = $(v);
+      const show = v === view;
+      if (show && el.hidden) {
+        el.hidden = false;
+        el.classList.remove("enter");
+        void el.offsetWidth;
+        el.classList.add("enter");
+      } else if (!show) {
+        el.hidden = true;
+      }
+    });
+    document.title = TITLES[p] || TITLES.lobby;
+    updateButtons();
+  }
+
+  function goLobby(message) {
+    stopRace();
+    pending = false;
+    setPhase("lobby");
+    showLobbyError(message || "");
+    refreshPb();
+  }
+
+  function showLobbyError(message) {
+    const el = $("lobbyError");
+    el.textContent = message || "";
+    el.hidden = !message;
+  }
+
+  function updateButtons() {
+    const can = connected && !pending;
+    $("quickBtn").disabled = !can;
+    $("createBtn").disabled = !can;
+    $("joinBtn").disabled = !can;
+    $("quickBtn").textContent = !connected ? "Connecting..." : "Find an opponent";
+    $("joinBtn").textContent = !connected ? "Connecting..." : "Join the duel";
+  }
+
+  function setPending() {
+    pending = true;
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => { pending = false; updateButtons(); }, 3000);
+    updateButtons();
+  }
+  function clearPending() {
+    pending = false;
+    clearTimeout(pendingTimer);
+    updateButtons();
+  }
+
+  // ---------- Connection ----------
+  function renderStatus() {
+    const dot = $("dot");
+    const label = $("statusText");
+    if (connected) {
+      dot.className = "dot ok";
+      if (rtt === null || online < 1) label.textContent = "Online";
+      else label.textContent = rtt + " ms \u00b7 " + online + (online === 1 ? " player" : " players") + " online";
+    } else {
+      dot.className = "dot wait";
+      label.textContent = wake ? "Waking the server, up to a minute" : retry > 0 ? "Reconnecting..." : "Connecting...";
+    }
+    updateButtons();
+  }
+
+  function openSocket() {
+    clearTimeout(reconnectTimer);
+    wake = false;
+    renderStatus();
+    clearTimeout(wakeTimer);
+    wakeTimer = setTimeout(() => { if (!connected) { wake = true; renderStatus(); } }, 4000);
+    let sock;
+    try {
+      sock = new WebSocket((location.protocol === "https:" ? "wss" : "ws") + "://" + location.host);
+    } catch {
+      scheduleReconnect();
+      return;
+    }
+    ws = sock;
+    sock.addEventListener("open", () => {
+      if (ws !== sock) return;
+      connected = true; retry = 0; wake = false;
+      clearTimeout(wakeTimer);
+      startPing();
+      renderStatus();
+    });
+    sock.addEventListener("message", (e) => {
+      let m;
+      try { m = JSON.parse(e.data); } catch { return; }
+      handle(m);
+    });
+    sock.addEventListener("close", () => {
+      if (ws !== sock) return;
+      const was = connected;
+      connected = false; rtt = null;
+      stopPing();
+      clearPending();
+      if (was && phase !== "lobby") goLobby("Connection lost. Reconnecting automatically...");
+      scheduleReconnect();
+      renderStatus();
+    });
+    sock.addEventListener("error", () => {});
+  }
+
+  function scheduleReconnect() {
+    retry += 1;
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(openSocket, Math.min(700 * retry, 5000));
+  }
+
+  function send(obj) {
+    if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj));
+  }
+
+  function startPing() {
+    stopPing();
+    const ping = () => send({ type: "ping", t: performance.now() });
+    ping();
+    pingTimer = setInterval(ping, 4000);
+  }
+  function stopPing() { if (pingTimer) clearInterval(pingTimer); pingTimer = null; }
+
+  // ---------- Server messages ----------
+  function handle(m) {
+    switch (m.type) {
+      case "pong":
+        rtt = Math.max(1, Math.round(performance.now() - m.t));
+        online = m.online || online;
+        renderStatus();
+        break;
+      case "waiting":
+        clearPending();
+        onWaiting(m);
+        break;
+      case "countdown":
+        clearPending();
+        prepareRace(m);
+        break;
+      case "go":
+        beginRace();
+        break;
+      case "opponent":
+        if (phase !== "racing" && phase !== "countdown") break;
+        oppPos = m.pos;
+        setLane("opp", m.pos / text.length);
+        break;
+      case "result":
+        endRace(m);
+        break;
+      case "rematch_requested":
+        oppAsked = true;
+        renderRematch();
+        break;
+      case "opponent_left":
+        if (phase === "result") {
+          oppLeft = true;
+          renderRematch();
+        } else if (phase === "countdown" || phase === "racing") {
+          goLobby(oppName + " left the duel. Start a new one whenever you like.");
+        }
+        break;
+      case "error":
+        clearPending();
+        goLobby(m.message);
+        break;
+    }
+  }
+
+  function onWaiting(m) {
+    setPhase("waiting");
+    const lenText = LEN_LABEL[m.length] || "medium";
+    if (m.invite) {
+      const link = location.origin + "/?room=" + m.code;
+      $("inviteLink").value = link;
+      $("inviteBox").hidden = false;
+      $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent("Race me in a typing duel: " + link);
+      $("waitTitle").textContent = "Your duel is ready";
+      $("waitText").textContent = "Send this link to a friend. The race starts the moment they open it (" + lenText + " passage).";
+    } else {
+      $("inviteBox").hidden = true;
+      $("waitTitle").textContent = "Finding an opponent";
+      $("waitText").textContent = "Looking for someone who also picked a " + lenText + " passage. Stay on this page.";
+    }
+  }
+
+  // ---------- Passage ----------
+  function buildPassage() {
+    chars = [];
+    isSpace = [];
+    const frag = document.createDocumentFragment();
+    const words = text.split(" ");
+    words.forEach((w, wi) => {
+      const ws_ = document.createElement("span");
+      ws_.className = "word";
+      for (const ch of w) {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = ch;
+        ws_.appendChild(s);
+        chars.push(s); isSpace.push(false);
+      }
+      if (wi < words.length - 1) {
+        const sp = document.createElement("span");
+        sp.className = "ch";
+        sp.textContent = " ";
+        ws_.appendChild(sp);
+        chars.push(sp); isSpace.push(true);
+      }
+      frag.appendChild(ws_);
+    });
+    passage.replaceChildren(caret, frag);
+    st = new Uint8Array(chars.length);
+  }
+
+  function placeCaret(i) {
+    if (!chars.length) return;
+    let s, x, y;
+    if (i < chars.length) {
+      s = chars[i]; x = s.offsetLeft; y = s.offsetTop;
+    } else {
+      s = chars[chars.length - 1]; x = s.offsetLeft + s.offsetWidth; y = s.offsetTop;
+    }
+    caret.style.height = (s.offsetHeight || 24) + "px";
+    caret.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+  }
+
+  function paint(val) {
+    const n = text.length;
+    const typed = val.length;
+    let c = 0;
+    while (c < typed && val.charCodeAt(c) === text.charCodeAt(c)) c++;
+    const lo = Math.min(correctLen, c);
+    const hi = Math.min(n, Math.max(typedLen, typed));
+    for (let i = lo; i < hi; i++) {
+      const ns = i < c ? 1 : i < typed ? 2 : 0;
+      if (st[i] !== ns) {
+        st[i] = ns;
+        chars[i].className = ns === 1 ? "ch ok" : ns === 2 ? "ch bad" : "ch";
+      }
+    }
+    correctLen = c;
+    typedLen = typed;
+    placeCaret(typed);
+    return c;
+  }
+
+  // ---------- Lanes ----------
+  function measure() {
+    const t = document.querySelector("#laneYou .track");
+    trackW = t ? t.clientWidth : 0;
+    setLane("you", laneF.you);
+    setLane("opp", laneF.opp);
+  }
+  function setLane(who, f) {
+    f = Math.max(0, Math.min(1, f || 0));
+    laneF[who] = f;
+    const lane = $(who === "you" ? "laneYou" : "laneOpp");
+    lane.querySelector(".fill").style.transform = "scaleX(" + f + ")";
+    lane.querySelector(".marker").style.transform = "translate3d(" + f * Math.max(0, trackW - 16) + "px,-50%,0)";
+  }
+
+  // ---------- Race flow ----------
+  function wpm(chars_, sec) {
+    return sec > 0.4 ? Math.round(chars_ / 5 / (sec / 60)) : 0;
+  }
+
+  function prepareRace(m) {
+    stopRace();
+    text = m.text;
+    oppName = m.opponent;
+    round = m.round || 1;
+    myName = currentName();
+    sent = 0; typedLen = 0; correctLen = 0; totalKeys = 0; errorKeys = 0; oppPos = 0;
+    samples = []; lastSample = 0;
+    oppLeft = false; rematchAsked = false; oppAsked = false;
+    typer.value = "";
+    typer.disabled = false;
+    typer.maxLength = text.length;
+    buildPassage();
+    $("youName").textContent = myName + " (you)";
+    $("oppName").textContent = oppName;
+    $("avYou").textContent = myName.charAt(0).toUpperCase();
+    $("avOpp").textContent = oppName.charAt(0).toUpperCase();
+    $("youStat").textContent = "0 WPM";
+    $("oppStat").textContent = "0 WPM";
+    $("accLive").textContent = "";
+    $("roundInfo").textContent = round > 1 ? "Round " + round + " \u00b7 " + m.score.you + " - " + m.score.opp : "Round 1";
+    laneF.you = 0; laneF.opp = 0;
+    stage.classList.add("waiting-start");
+    stage.classList.remove("typing", "blurred");
+    setPhase("countdown");
+    measure();
+    placeCaret(0);
+    let n = m.seconds || 3;
+    showCount(String(n));
+    Sound.count();
+    countTimer = setInterval(() => {
+      n -= 1;
+      if (n > 0) { showCount(String(n)); Sound.count(); }
+      else { clearInterval(countTimer); countTimer = null; }
+    }, 1000);
+  }
+
+  function showCount(label) {
+    const el = $("count");
+    el.textContent = label;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+
+  function beginRace() {
+    if (phase !== "countdown") return;
+    if (countTimer) { clearInterval(countTimer); countTimer = null; }
+    setPhase("racing");
+    stage.classList.remove("waiting-start");
+    showCount("Go");
+    Sound.go();
+    goTimer = setTimeout(() => { $("count").textContent = ""; }, 600);
+    startTime = performance.now();
+    typer.focus();
+    placeCaret(0);
+    tickTimer = setInterval(tick, 250);
+  }
+
+  function tick() {
+    const el = (performance.now() - startTime) / 1000;
+    $("youStat").textContent = wpm(sent, el) + " WPM";
+    $("oppStat").textContent = wpm(oppPos, el) + " WPM";
+    if (totalKeys > 0) $("accLive").textContent = "Accuracy " + accuracy() + "%";
+    const sec = Math.floor(el);
+    if (sec > lastSample) {
+      lastSample = sec;
+      samples.push({ t: sec, you: wpm(sent, el), opp: wpm(oppPos, el) });
+    }
+  }
+
+  function accuracy() {
+    return totalKeys ? Math.max(0, Math.round(((totalKeys - errorKeys) / totalKeys) * 100)) : 100;
+  }
+
+  function stopRace() {
+    if (tickTimer) clearInterval(tickTimer);
+    if (countTimer) clearInterval(countTimer);
+    if (goTimer) clearTimeout(goTimer);
+    tickTimer = countTimer = goTimer = null;
+    $("count").textContent = "";
+    stage.classList.remove("typing", "blurred");
+    typer.blur();
+  }
+
+  // ---------- Typing input ----------
+  typer.addEventListener("input", (e) => {
+    if (phase !== "racing") { typer.value = ""; return; }
+    const val = typer.value;
+    if (e.inputType === "insertText" && e.data && e.data.length === 1) {
+      totalKeys += 1;
+      const pos = val.length - 1;
+      if (correctLen < pos || val[pos] !== text[pos]) { errorKeys += 1; Sound.error(); }
+      else Sound.tick();
+    }
+    stage.classList.add("typing");
+    const c = paint(val);
+    if (c > sent) {
+      sent = c;
+      setLane("you", sent / text.length);
+      queueProgress();
+    }
+  });
+  typer.addEventListener("keydown", (e) => {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Tab"].includes(e.key)) e.preventDefault();
+  });
+  ["paste", "drop", "cut"].forEach((ev) => typer.addEventListener(ev, (e) => e.preventDefault()));
+  typer.addEventListener("blur", () => { if (phase === "racing") stage.classList.add("blurred"); });
+  typer.addEventListener("focus", () => stage.classList.remove("blurred"));
+  stage.addEventListener("click", () => { if (phase === "racing") typer.focus(); });
+
+  function queueProgress() {
+    if (sent >= text.length) { flushProgress(); return; }
+    if (sendQueued) return;
+    sendQueued = true;
+    setTimeout(flushProgress, 60);
+  }
+  function flushProgress() {
+    sendQueued = false;
+    if (phase === "racing") send({ type: "progress", pos: sent });
+  }
+
+  // ---------- Result ----------
+  function endRace(m) {
+    if (phase !== "racing" && phase !== "countdown") return;
+    const el = (performance.now() - startTime) / 1000;
+    stopRace();
+    typer.disabled = true;
+    if (m.you.percent >= 100 || m.won) {
+      samples.push({ t: Math.max(m.seconds, lastSample + 0.5), you: m.you.wpm, opp: m.opp ? m.opp.wpm : 0 });
+    }
+    const won = m.won;
+    const rcard = $("resCard");
+    rcard.classList.toggle("res-win", won);
+    $("resTitle").textContent = won ? "You won." : oppName + " won this one.";
+    $("resSub").textContent = won
+      ? "Clean and fast. That passage was yours from the start."
+      : "You typed " + m.you.percent + "% of the passage. Reset your hands and go again.";
+    $("sWpm").textContent = m.you.wpm;
+    $("sAcc").textContent = accuracy();
+    $("sTime").textContent = won ? m.seconds : Math.round(el * 10) / 10;
+    $("vsYouName").textContent = myName + " (you)";
+    $("vsYouVal").textContent = m.you.wpm + " WPM \u00b7 " + m.you.percent + "% typed";
+    $("vsOppName").textContent = oppName;
+    $("vsOppVal").textContent = m.opp ? m.opp.wpm + " WPM \u00b7 " + m.opp.percent + "% typed" : "-";
+    $("legendOpp").textContent = oppName;
+    $("series").innerHTML = "Series score <b>" + m.score.you + " - " + m.score.opp + "</b> after " + m.round + (m.round === 1 ? " round" : " rounds");
+
+    const best = parseInt(LS.get("duelBest", "0"), 10) || 0;
+    const isBest = won && m.you.wpm > best;
+    if (isBest) LS.set("duelBest", String(m.you.wpm));
+    $("pbBadge").hidden = !isBest;
+
+    drawChart();
+    rematchAsked = false; oppAsked = false; oppLeft = false;
+    renderRematch();
+    setPhase("result");
+    if (won) Sound.win(); else Sound.lose();
+  }
+
+  function drawChart() {
+    const data = samples.slice();
+    const wrap = $("chartWrap");
+    if (data.length < 2) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    const W = 640, H = 190, pl = 36, pr = 10, pt = 10, pb = 24;
+    const maxT = data[data.length - 1].t;
+    const top = Math.max(20, Math.ceil(Math.max.apply(null, data.map((d) => Math.max(d.you, d.opp))) * 1.15 / 20) * 20);
+    const x = (t) => pl + (t / maxT) * (W - pl - pr);
+    const y = (v) => pt + (1 - v / top) * (H - pt - pb);
+    const path = (key) => data.map((d, i) => (i ? "L" : "M") + x(d.t).toFixed(1) + " " + y(d[key]).toFixed(1)).join(" ");
+    let grid = "";
+    [0, top / 2, top].forEach((v) => {
+      grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="rgba(255,255,255,0.08)"/>' +
+        '<text x="' + (pl - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" fill="#8993a8" font-size="11">' + Math.round(v) + "</text>";
+    });
+    const xl = '<text x="' + pl + '" y="' + (H - 6) + '" fill="#8993a8" font-size="11">0s</text>' +
+      '<text x="' + (W - pr) + '" y="' + (H - 6) + '" text-anchor="end" fill="#8993a8" font-size="11">' + Math.round(maxT) + "s</text>";
+    $("chart").innerHTML =
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Words per minute over time for both players">' + grid + xl +
+      '<path d="' + path("opp") + '" fill="none" stroke="#ff9a76" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<path d="' + path("you") + '" fill="none" stroke="#8aa4ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+
+  function renderRematch() {
+    const b = $("rematchBtn");
+    const n = $("rematchNote");
+    if (oppLeft) {
+      b.disabled = true; b.textContent = "Opponent left"; n.textContent = oppName + " has left the room. Head back to the lobby for a new match.";
+    } else if (rematchAsked) {
+      b.disabled = true; b.textContent = "Waiting for " + oppName + "..."; n.textContent = "";
+    } else if (oppAsked) {
+      b.disabled = false; b.textContent = "Accept rematch"; n.textContent = oppName + " wants a rematch.";
+    } else {
+      b.disabled = false; b.textContent = "Rematch"; n.textContent = "";
+    }
+  }
+
+  // ---------- Lobby controls ----------
+  function currentName() {
+    const n = $("name").value.trim().slice(0, 16) || "Player";
+    LS.set("duelName", n);
+    return n;
+  }
+  function currentLength() {
+    const el = document.querySelector('input[name="len"]:checked');
+    return el ? el.value : "medium";
+  }
+  function refreshPb() {
+    const best = parseInt(LS.get("duelBest", "0"), 10) || 0;
+    $("pb").hidden = !best;
+    $("pbVal").textContent = best + " WPM";
+  }
+
+  $("name").value = LS.get("duelName", "");
+  const radio = document.querySelector('input[name="len"][value="' + selectedLength + '"]');
+  if (radio) radio.checked = true;
+  document.querySelectorAll('input[name="len"]').forEach((r) => r.addEventListener("change", () => LS.set("duelLen", currentLength())));
+
+  $("quickBtn").addEventListener("click", () => {
+    Sound.unlock(); showLobbyError(""); setPending();
+    send({ type: "quick", name: currentName(), length: currentLength() });
+  });
+  $("createBtn").addEventListener("click", () => {
+    Sound.unlock(); showLobbyError(""); setPending();
+    send({ type: "create", name: currentName(), length: currentLength() });
+  });
+  $("joinBtn").addEventListener("click", () => {
+    Sound.unlock(); showLobbyError(""); setPending();
+    send({ type: "join", code: invite, name: currentName() });
+  });
+  $("name").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    (invite ? $("joinBtn") : $("quickBtn")).click();
+  });
+  $("cancelBtn").addEventListener("click", () => { send({ type: "leave" }); goLobby(""); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && phase === "waiting") $("cancelBtn").click(); });
+
+  $("copyBtn").addEventListener("click", async () => {
+    const input = $("inviteLink");
+    const btn = $("copyBtn");
+    try {
+      await navigator.clipboard.writeText(input.value);
+      btn.textContent = "Copied";
+    } catch {
+      input.select();
+      btn.textContent = "Press Ctrl+C";
+    }
+    setTimeout(() => { btn.textContent = "Copy link"; }, 1800);
+  });
+
+  $("rematchBtn").addEventListener("click", () => {
+    if (!connected || oppLeft || rematchAsked) return;
+    Sound.unlock();
+    rematchAsked = true;
+    send({ type: "rematch" });
+    renderRematch();
+  });
+  $("lobbyBtn").addEventListener("click", () => {
+    send({ type: "leave" });
+    if (invite) {
+      try { history.replaceState(null, "", location.pathname); } catch {}
+      $("joinBtn").hidden = true; $("quickBtn").hidden = false; $("createBtn").hidden = false;
+      $("lengthField").hidden = false;
+    }
+    goLobby("");
+  });
+
+  $("soundBtn").addEventListener("click", () => {
+    const on = Sound.toggle();
+    $("soundBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("soundBtn").setAttribute("aria-label", on ? "Sound on" : "Sound off");
+    $("soundBtn").title = on ? "Sound on" : "Sound off";
+  });
+  (function () {
+    const on = Sound.isOn();
+    $("soundBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("soundBtn").setAttribute("aria-label", on ? "Sound on" : "Sound off");
+  })();
+
+  // Re-measure when the layout changes (rotation, resize, fonts finishing loading)
+  let resizeRaf = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      if (phase === "countdown" || phase === "racing") { measure(); placeCaret(typedLen); }
+    });
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (phase === "countdown" || phase === "racing") { measure(); placeCaret(typedLen); } });
+  }
+
+  // ---------- Invite link on load ----------
+  if (invite) {
+    $("joinBtn").hidden = false;
+    $("quickBtn").hidden = true;
+    $("createBtn").hidden = true;
+    $("lengthField").hidden = true;
+    $("lobbyText").textContent = "A friend challenged you to a typing duel. Enter your name and join the race.";
+  }
+
+  refreshPb();
+  setPhase("lobby");
+  renderStatus();
+  openSocket();
+})();
+</script>
+</body>
+</html>
