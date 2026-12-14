@@ -1,7 +1,7 @@
 {
   "name": "typing-duel",
-  "version": "3.0.0",
-  "description": "Online typing duels with registered players, an open challenge board, win/loss records and a leaderboard",
+  "version": "3.2.0",
+  "description": "Online typing duels with registered players, a challenge board, group races, live spectating, points and a leaderboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -10,6 +10,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "pg": "^8.13.0"
   }
 }

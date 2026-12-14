@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#090c13">
 <title>Typing Duel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,13 +32,16 @@
   body {
     margin: 0; min-height: 100vh; min-height: 100dvh;
     background-color: var(--bg);
-    background-image:
-      radial-gradient(900px 520px at 10% -12%, rgba(138, 164, 255, 0.11), transparent 60%),
-      radial-gradient(800px 520px at 100% -5%, rgba(255, 154, 118, 0.08), transparent 55%);
-    background-attachment: fixed;
     color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.5;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      radial-gradient(900px 520px at 10% -12%, rgba(138, 164, 255, 0.11), transparent 60%),
+      radial-gradient(800px 520px at 100% -5%, rgba(255, 154, 118, 0.08), transparent 55%);
   }
 
   /* ---------- Header ---------- */
@@ -143,7 +146,7 @@
   .marker { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06), 0 0 14px var(--c); transform: translate3d(0, -50%, 0); transition: transform 0.12s linear; will-change: transform; }
 
   /* ---------- Passage ---------- */
-  .stage { position: relative; padding: 30px 30px 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); cursor: text; }
+  .stage { position: relative; padding: 30px 30px 26px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); cursor: text; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
   .passage {
     position: relative; font-family: var(--mono); font-size: clamp(1.05rem, 2.5vw, 1.45rem); line-height: 2;
     color: var(--dim); user-select: none; -webkit-user-select: none; transition: filter 0.2s, opacity 0.2s;
@@ -164,7 +167,7 @@
   @keyframes pop { from { transform: scale(0.6); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); } }
   .blur-hint { position: absolute; inset: 0; z-index: 2; display: none; place-items: center; background: rgba(9, 12, 19, 0.7); border-radius: 18px; color: var(--text); font-weight: 600; }
   .stage.blurred .blur-hint { display: grid; }
-  .hidden-input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; left: 0; top: 0; font-size: 16px; }
+  .hidden-input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; left: 0; bottom: 0; font-size: 16px; }
   .race-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
 
   /* ---------- Result ---------- */
@@ -232,7 +235,7 @@
   .mine .btn-ghost.wd { margin-top: 12px; }
   .toast { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: rgba(138, 164, 255, 0.1); border: 1px solid rgba(138, 164, 255, 0.3); color: var(--text); font-size: 0.92rem; }
   .table-wrap { overflow-x: auto; margin-top: 6px; -webkit-overflow-scrolling: touch; }
-  table.board { width: 100%; min-width: 560px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+  table.board { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
   .board th { text-align: right; padding: 8px 10px; color: var(--muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
   .board td { text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   .board th:nth-child(2), .board td:nth-child(2) { text-align: left; width: 100%; }
@@ -248,13 +251,37 @@
   .board tr.top2 td:first-child { color: #cfd6e6; font-weight: 700; }
   .board tr.top3 td:first-child { color: #e0a070; font-weight: 700; }
 
+  .pill.live { color: #2a0510; background: var(--bad); margin-bottom: 10px; }
+  .live-panel { margin: 0 0 24px; padding: 16px; border-radius: 14px; border: 1px solid rgba(255, 92, 122, 0.4); background: rgba(255, 92, 122, 0.06); }
+  .live-panel h3 { margin: 0 0 12px; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
+  .live-panel .pill { margin: 0; }
+  .row .avatar.vs { --c: var(--bad); font-size: 0.75rem; letter-spacing: 0.02em; }
+  .row .avatar.place { --c: var(--dim); color: var(--text); font-size: 0.8rem; }
+  .row .avatar.place.p1 { --c: #ffd479; color: #2a1d00; }
+  .row .avatar.place.p2 { --c: #cfd6e6; color: #10141c; }
+  .row .avatar.place.p3 { --c: #e0a070; color: #2a1405; }
+  .row.me { border-color: rgba(138, 164, 255, 0.5); }
+
+  .wordmark { white-space: nowrap; }
+  .brand { flex: none; }
+  .status { min-width: 0; }
+  .status span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
   @media (max-width: 560px) {
+    .top { gap: 8px; }
+    .wordmark { font-size: 1.1rem; }
+    .status { padding: 0 10px; font-size: 0.8rem; }
     .card { padding: 22px; border-radius: 16px; }
-    .stage { padding: 20px 18px; }
+    .stage { padding: 16px 14px; }
+    .passage { line-height: 1.75; font-size: 1.05rem; }
+    .lanes { gap: 8px; margin-bottom: 12px; }
+    .lane { padding: 10px 12px; gap: 10px; grid-template-columns: 32px 1fr; }
+    .lane .avatar { width: 32px; height: 32px; }
+    .count { font-size: clamp(3rem, 18vw, 5rem); }
     .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .stat-card { padding: 12px; }
     .stat-card .v { font-size: 1.6rem; }
-    .status span:last-child { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+    .status span:last-child { max-width: 120px; }
     .top { padding-top: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -307,6 +334,7 @@
         </div>
       </div>
       <div class="rec-grid">
+        <div class="rec"><span class="k">Points</span><span class="v" id="recPoints">0</span></div>
         <div class="rec"><span class="k">Wins</span><span class="v" id="recWins">0</span></div>
         <div class="rec"><span class="k">Losses</span><span class="v" id="recLosses">0</span></div>
         <div class="rec"><span class="k">Win rate</span><span class="v" id="recRate">-</span></div>
@@ -320,8 +348,8 @@
 
     <!-- Opened from a friend's invite link -->
     <div class="card" id="invitePanel" hidden style="margin-top:18px">
-      <h2>You've been challenged.</h2>
-      <p class="lede">A friend sent you a typing duel. Join and the race starts straight away.</p>
+      <h2>You've been invited.</h2>
+      <p class="lede">Join the room. A duel starts straight away. In a group race you wait for the host to press start.</p>
       <div class="actions"><button class="btn btn-primary" id="joinBtn" type="button">Join the duel</button></div>
     </div>
 
@@ -331,13 +359,17 @@
     </div>
 
     <div class="card" id="arenaPanel">
+      <div class="live-panel" id="livePanel" hidden>
+        <h3><span class="pill live">LIVE</span><span>Matches on right now</span></h3>
+        <ul class="list" id="liveList"></ul>
+      </div>
       <h2>Who is up for a duel?</h2>
       <p class="lede">Tap a passage length to tell everyone you are up for it. Players can click your challenge, and you choose who to race.</p>
       <div class="toast" id="lobbyNote" role="status" hidden></div>
       <div class="segs" id="lengthField">
         <button type="button" class="seg-opt" data-len="short" data-desc="About 15 words" aria-pressed="false"><b>Short</b><small>About 15 words</small></button>
-        <button type="button" class="seg-opt" data-len="medium" data-desc="About 30 words" aria-pressed="false"><b>Medium</b><small>About 30 words</small></button>
-        <button type="button" class="seg-opt" data-len="long" data-desc="About 50 words" aria-pressed="false"><b>Long</b><small>About 50 words</small></button>
+        <button type="button" class="seg-opt" data-len="medium" data-desc="About 35 words" aria-pressed="false"><b>Medium</b><small>About 35 words</small></button>
+        <button type="button" class="seg-opt" data-len="long" data-desc="About 55 words" aria-pressed="false"><b>Long</b><small>About 55 words</small></button>
       </div>
 
       <div class="mine" id="minePanel" hidden>
@@ -352,21 +384,23 @@
 
       <div class="actions" style="margin-top:24px">
         <button class="btn" id="createBtn" type="button">Invite a friend with a link</button>
+        <button class="btn" id="createPartyBtn" type="button">Host a group race</button>
       </div>
       <p class="rule">Tip: a red letter means a mistake. Press backspace to fix it, then carry on.</p>
     </div>
 
     <div class="card" id="boardPanel" hidden>
       <h2>Leaderboard</h2>
-      <p class="lede" style="margin-bottom:14px">The fastest typists, plus the best records. Speed counts when you win a duel or finish at least 90% of the passage.</p>
+      <p class="lede" style="margin-bottom:14px">Ranked by points. A win earns 20 points, plus a speed bonus (your WPM divided by 4) and a streak bonus (+4 for every win in a row after the first, up to +20). A loss costs 10. Beating the same player more than 5 times in an hour stops counting.</p>
       <div class="tabs" style="margin-top:0">
-        <button class="tab" type="button" data-by="wpm" aria-pressed="true">Fastest</button>
+        <button class="tab" type="button" data-by="points" aria-pressed="true">Points</button>
+        <button class="tab" type="button" data-by="wpm" aria-pressed="false">Fastest</button>
         <button class="tab" type="button" data-by="wins" aria-pressed="false">Most wins</button>
         <button class="tab" type="button" data-by="streak" aria-pressed="false">Best streak</button>
       </div>
       <div class="table-wrap">
         <table class="board" id="boardTable">
-          <thead><tr><th>#</th><th>Player</th><th>Best WPM</th><th>Wins</th><th>Losses</th><th>Win %</th><th>Streak</th><th>Best streak</th></tr></thead>
+          <thead><tr><th>#</th><th>Player</th><th>Points</th><th>Best WPM</th><th>Wins</th><th>Losses</th><th>Win %</th><th>Streak</th><th>Best streak</th></tr></thead>
           <tbody id="boardBody"></tbody>
         </table>
       </div>
@@ -391,18 +425,7 @@
 
   <!-- Race -->
   <section id="race" class="view" hidden>
-    <div class="lanes">
-      <div class="lane you" id="laneYou">
-        <div class="avatar" id="avYou">Y</div>
-        <div><div class="lane-top"><span class="who" id="youName">You</span><span class="lane-stat" id="youStat">0 WPM</span></div>
-        <div class="track"><div class="fill"></div><div class="marker"></div></div></div>
-      </div>
-      <div class="lane opp" id="laneOpp">
-        <div class="avatar" id="avOpp">O</div>
-        <div><div class="lane-top"><span class="who" id="oppName">Opponent</span><span class="lane-stat" id="oppStat">0 WPM</span></div>
-        <div class="track"><div class="fill"></div><div class="marker"></div></div></div>
-      </div>
-    </div>
+    <div class="lanes" id="lanes"></div>
     <div class="stage waiting-start" id="stage">
       <div class="count" id="count" aria-live="assertive"></div>
       <div class="passage" id="passage"><span class="caret" id="caret"></span></div>
@@ -410,6 +433,49 @@
       <input class="hidden-input" id="typer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the passage here">
     </div>
     <div class="race-foot"><span id="roundInfo"></span><span id="accLive"></span></div>
+  </section>
+
+  <!-- Group room -->
+  <section id="party" class="view" hidden>
+    <div class="card">
+      <h2>Group race</h2>
+      <p class="lede" id="partyHint"></p>
+      <div class="invite" id="partyInvite">
+        <input type="text" id="partyLink" readonly aria-label="Room link">
+        <button class="btn btn-ghost" id="partyCopyBtn" type="button">Copy link</button>
+        <a class="btn btn-ghost" id="partyWaBtn" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="tabs" id="partyLen" style="margin-top:0">
+        <button class="tab" type="button" data-plen="short" aria-pressed="false">Short</button>
+        <button class="tab" type="button" data-plen="medium" aria-pressed="false">Medium</button>
+        <button class="tab" type="button" data-plen="long" aria-pressed="false">Long</button>
+      </div>
+      <p class="note" id="partyLenNote"></p>
+      <h3 class="sub">In the room <span id="partyCount"></span></h3>
+      <ul class="list" id="partyList"></ul>
+      <div id="partyLast" hidden>
+        <h3 class="sub">Last race</h3>
+        <ul class="list" id="partyRank"></ul>
+      </div>
+      <p class="note" id="partyNote" role="status"></p>
+      <div class="actions" style="margin-top:20px">
+        <button class="btn btn-primary" id="partyStartBtn" type="button">Start race</button>
+        <button class="btn btn-ghost" id="partyLeaveBtn" type="button">Leave room</button>
+      </div>
+      <p class="rule">Group races are for fun: they do not change anyone's wins, losses, points or leaderboard speed.</p>
+    </div>
+  </section>
+
+  <!-- Watching a live match -->
+  <section id="watch" class="view" hidden>
+    <div class="card">
+      <span class="pill live">LIVE</span>
+      <h2 id="watchTitle"></h2>
+      <p class="lede" id="watchSub"></p>
+      <div class="lanes" id="watchLanes"></div>
+      <p class="note" id="watchNote" role="status"></p>
+      <div class="actions" style="margin-top:14px"><button class="btn btn-ghost" id="watchBackBtn" type="button">Back to lobby</button></div>
+    </div>
   </section>
 
   <!-- Result -->
@@ -448,7 +514,7 @@
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const VIEWS = ["register", "lobby", "waiting", "race", "result"];
+  const VIEWS = ["register", "lobby", "waiting", "race", "result", "party", "watch"];
   let invite = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
   const LEN_LABEL = { short: "short", medium: "medium", long: "long" };
 
@@ -503,14 +569,15 @@
   let phase = "lobby"; // register | lobby | waiting | countdown | racing | result
   let profile = null, halted = false;
   let lobbyData = { challenges: [], mine: null, requested: null };
-  let tab = "arena", boardBy = "wpm", boardTimer = null, noteTimer = null;
+  let tab = "arena", boardBy = "points", boardTimer = null, noteTimer = null;
   const HALT_MSG = "Typing Duel is open in another tab. Reload this page to play here instead.";
 
   let text = "", chars = [], st = null, isSpace = [];
   let typedLen = 0, correctLen = 0, sent = 0, totalKeys = 0, errorKeys = 0;
   let startTime = 0, tickTimer = null, countTimer = null, goTimer = null, sendQueued = false;
   let samples = [], lastSample = 0, oppPos = 0, trackW = 0;
-  const laneF = { you: 0, opp: 0 };
+  let raceLanes = {}, racePos = {}, youKey = "you", partyMode = false, partyDone = false;
+  let partyData = null, partyLast = null;
   let myName = "Player", oppName = "Opponent", round = 1;
   let oppLeft = false, rematchAsked = false, oppAsked = false;
   let selectedLength = LS.get("duelLen", "medium");
@@ -521,10 +588,12 @@
   const caret = $("caret");
 
   // ---------- Views ----------
-  const TITLES = { register: "Join - Typing Duel", lobby: "Typing Duel", waiting: "Waiting - Typing Duel", countdown: "Get ready - Typing Duel", racing: "Race! - Typing Duel", result: "Results - Typing Duel" };
+  let lastView = "";
+  const TITLES = { party: "Group race - Typing Duel", watch: "Live - Typing Duel", register: "Join - Typing Duel", lobby: "Typing Duel", waiting: "Waiting - Typing Duel", countdown: "Get ready - Typing Duel", racing: "Race! - Typing Duel", result: "Results - Typing Duel" };
   function setPhase(p) {
     phase = p;
     const view = p === "countdown" || p === "racing" ? "race" : p;
+    if (view !== lastView) { lastView = view; try { window.scrollTo(0, 0); } catch {} }
     VIEWS.forEach((v) => {
       const el = $(v);
       const show = v === view;
@@ -544,6 +613,8 @@
   function goLobby(message) {
     stopRace();
     pending = false;
+    clearInterval(watchTimer);
+    watch = null;
     setPhase(profile ? "lobby" : "register");
     showLobbyError(message || "");
     send({ type: "lobby" });
@@ -723,7 +794,69 @@
       case "opponent":
         if (phase !== "racing" && phase !== "countdown") break;
         oppPos = m.pos;
-        setLane("opp", m.pos / text.length);
+        racePos.opp = m.pos;
+        setLane(raceLanes, "opp", m.pos / text.length);
+        break;
+      case "racer":
+        if (phase !== "racing" && phase !== "countdown") break;
+        racePos[m.id] = m.pos;
+        setLane(raceLanes, m.id, m.pos / text.length);
+        break;
+      case "finished":
+        if (!partyMode || phase !== "racing") break;
+        partyDone = true;
+        typer.disabled = true;
+        stage.classList.remove("blurred");
+        setLane(raceLanes, youKey, 1);
+        $("accLive").textContent = "You finished " + ordinal(m.place) + " at " + m.wpm + " WPM. Waiting for the others...";
+        Sound.win();
+        break;
+      case "party":
+        clearPending();
+        partyData = m;
+        if (phase !== "countdown" && phase !== "racing") setPhase("party");
+        renderParty();
+        break;
+      case "party_result":
+        stopRace();
+        partyDone = false;
+        typer.disabled = true;
+        partyLast = m.ranking;
+        setPhase("party");
+        renderParty();
+        if (profile && m.ranking[0] && m.ranking[0].id === profile.id) Sound.win(); else Sound.lose();
+        break;
+      case "party_abort":
+        stopRace();
+        partyDone = false;
+        setPhase("party");
+        renderParty();
+        setPartyNote(m.message);
+        break;
+      case "watch_start":
+        clearPending();
+        startWatch(m);
+        break;
+      case "watch_go":
+        if (watch) { watch.racing = true; watch.start = performance.now(); $("watchNote").textContent = "Racing live."; }
+        break;
+      case "watch_pos":
+        if (watch && watchLanes[m.id]) {
+          watch.pos[m.id] = m.pos;
+          setLane(watchLanes, m.id, m.pos / watch.len);
+        }
+        break;
+      case "watch_result":
+        watchResult(m);
+        break;
+      case "watch_end":
+        clearPending();
+        if (phase === "watch") {
+          if (watch) watch.racing = false;
+          $("watchNote").textContent = m.message;
+        } else {
+          showNote(m.message);
+        }
         break;
       case "result":
         endRace(m);
@@ -826,19 +959,54 @@
   }
 
   // ---------- Lanes ----------
-  function measure() {
-    const t = document.querySelector("#laneYou .track");
-    trackW = t ? t.clientWidth : 0;
-    setLane("you", laneF.you);
-    setLane("opp", laneF.opp);
+  const LANE_COLORS = ["var(--opp)", "#7be0c3", "#f6d365", "#d49bff", "#ff8fb1", "#7fd0ff", "#b6e36b"];
+  function ordinal(n) {
+    const v = n % 100;
+    if (v >= 11 && v <= 13) return n + "th";
+    return n + (["th", "st", "nd", "rd"][n % 10] || "th");
   }
-  function setLane(who, f) {
+  function cap(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
+  function buildLanes(container, racers) {
+    container.replaceChildren();
+    const map = {};
+    let ci = 0;
+    racers.forEach((r) => {
+      const root = h("div", "lane");
+      root.style.setProperty("--c", r.you ? "var(--you)" : LANE_COLORS[ci++ % LANE_COLORS.length]);
+      const body = h("div");
+      const top = h("div", "lane-top");
+      const stat = h("span", "lane-stat", "0 WPM");
+      top.appendChild(h("span", "who", r.name + (r.you ? " (you)" : "")));
+      top.appendChild(stat);
+      const track = h("div", "track");
+      const fill = h("div", "fill");
+      const marker = h("div", "marker");
+      track.appendChild(fill);
+      track.appendChild(marker);
+      body.appendChild(top);
+      body.appendChild(track);
+      root.appendChild(h("div", "avatar", r.name.charAt(0).toUpperCase()));
+      root.appendChild(body);
+      container.appendChild(root);
+      map[r.key] = { stat, fill, marker, track, w: 0, f: 0 };
+    });
+    return map;
+  }
+  function setLane(map, key, f) {
+    const l = map[key];
+    if (!l) return;
     f = Math.max(0, Math.min(1, f || 0));
-    laneF[who] = f;
-    const lane = $(who === "you" ? "laneYou" : "laneOpp");
-    lane.querySelector(".fill").style.transform = "scaleX(" + f + ")";
-    lane.querySelector(".marker").style.transform = "translate3d(" + f * Math.max(0, trackW - 16) + "px,-50%,0)";
+    l.f = f;
+    l.fill.style.transform = "scaleX(" + f + ")";
+    l.marker.style.transform = "translate3d(" + f * Math.max(0, l.w - 16) + "px,-50%,0)";
   }
+  function measureLanes(map) {
+    for (const k in map) {
+      map[k].w = map[k].track.clientWidth;
+      setLane(map, k, map[k].f);
+    }
+  }
+  function measure() { measureLanes(raceLanes); measureLanes(watchLanes); }
 
   // ---------- Race flow ----------
   function wpm(chars_, sec) {
@@ -848,25 +1016,27 @@
   function prepareRace(m) {
     stopRace();
     text = m.text;
-    oppName = m.opponent;
+    partyMode = !!m.party;
+    partyDone = false;
+    if (!partyMode) oppName = m.opponent;
     round = m.round || 1;
     myName = profile ? profile.name : "Player";
-    sent = 0; typedLen = 0; correctLen = 0; totalKeys = 0; errorKeys = 0; oppPos = 0;
+    sent = 0; typedLen = 0; correctLen = 0; totalKeys = 0; errorKeys = 0; oppPos = 0; racePos = {};
     samples = []; lastSample = 0;
     oppLeft = false; rematchAsked = false; oppAsked = false;
     typer.value = "";
     typer.disabled = false;
     typer.maxLength = text.length;
     buildPassage();
-    $("youName").textContent = myName + " (you)";
-    $("oppName").textContent = oppName;
-    $("avYou").textContent = myName.charAt(0).toUpperCase();
-    $("avOpp").textContent = oppName.charAt(0).toUpperCase();
-    $("youStat").textContent = "0 WPM";
-    $("oppStat").textContent = "0 WPM";
+    const racers = partyMode
+      ? m.racers.map((r) => ({ key: r.id, name: r.name, you: !!profile && r.id === profile.id })).sort((x, y) => (y.you ? 1 : 0) - (x.you ? 1 : 0))
+      : [{ key: "you", name: myName, you: true }, { key: "opp", name: oppName }];
+    youKey = partyMode ? (profile ? profile.id : "") : "you";
+    raceLanes = buildLanes($("lanes"), racers);
     $("accLive").textContent = "";
-    $("roundInfo").textContent = round > 1 ? "Round " + round + " \u00b7 " + m.score.you + " - " + m.score.opp : "Round 1";
-    laneF.you = 0; laneF.opp = 0;
+    $("roundInfo").textContent = partyMode
+      ? "Group race \u00b7 " + racers.length + " players"
+      : round > 1 ? "Round " + round + " \u00b7 " + m.score.you + " - " + m.score.opp : "Round 1";
     stage.classList.add("waiting-start");
     stage.classList.remove("typing", "blurred");
     setPhase("countdown");
@@ -899,16 +1069,16 @@
     Sound.go();
     goTimer = setTimeout(() => { $("count").textContent = ""; }, 600);
     startTime = performance.now();
-    typer.focus();
+    typer.focus({ preventScroll: true });
     placeCaret(0);
     tickTimer = setInterval(tick, 250);
   }
 
   function tick() {
     const el = (performance.now() - startTime) / 1000;
-    $("youStat").textContent = wpm(sent, el) + " WPM";
-    $("oppStat").textContent = wpm(oppPos, el) + " WPM";
-    if (totalKeys > 0) $("accLive").textContent = "Accuracy " + accuracy() + "%";
+    if (raceLanes[youKey]) raceLanes[youKey].stat.textContent = wpm(sent, el) + " WPM";
+    for (const k in racePos) if (raceLanes[k]) raceLanes[k].stat.textContent = wpm(racePos[k], el) + " WPM";
+    if (totalKeys > 0 && !partyDone) $("accLive").textContent = "Accuracy " + accuracy() + "%";
     const sec = Math.floor(el);
     if (sec > lastSample) {
       lastSample = sec;
@@ -944,7 +1114,7 @@
     const c = paint(val);
     if (c > sent) {
       sent = c;
-      setLane("you", sent / text.length);
+      setLane(raceLanes, youKey, sent / text.length);
       queueProgress();
     }
   });
@@ -952,9 +1122,9 @@
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "Enter", "Tab"].includes(e.key)) e.preventDefault();
   });
   ["paste", "drop", "cut"].forEach((ev) => typer.addEventListener(ev, (e) => e.preventDefault()));
-  typer.addEventListener("blur", () => { if (phase === "racing") stage.classList.add("blurred"); });
+  typer.addEventListener("blur", () => { if (phase === "racing" && !partyDone) stage.classList.add("blurred"); });
   typer.addEventListener("focus", () => stage.classList.remove("blurred"));
-  stage.addEventListener("click", () => { if (phase === "racing") typer.focus(); });
+  stage.addEventListener("click", () => { if (phase === "racing") typer.focus({ preventScroll: true }); });
 
   function queueProgress() {
     if (sent >= text.length) { flushProgress(); return; }
@@ -997,7 +1167,9 @@
     $("pbBadge").hidden = !m.newBest;
     $("recordLine").innerHTML = "";
     if (profile) {
-      const t = "Your record <b>" + profile.wins + "W " + profile.losses + "L</b> \u00b7 win streak <b>" + profile.streak + "</b> \u00b7 best streak <b>" + profile.bestStreak + "</b>" + (profile.unbeaten ? " \u00b7 still unbeaten" : "");
+      const d = m.delta || 0;
+      const pts = d ? "<b>" + (d > 0 ? "+" : "") + d + " points</b> \u00b7 " : "";
+      const t = pts + "Total <b>" + (profile.points || 0) + " pts</b> \u00b7 record <b>" + profile.wins + "W " + profile.losses + "L</b> \u00b7 win streak <b>" + profile.streak + "</b> \u00b7 best streak <b>" + profile.bestStreak + "</b>" + (profile.unbeaten ? " \u00b7 still unbeaten" : "");
       $("recordLine").innerHTML = t;
     }
 
@@ -1078,6 +1250,7 @@
     $("profAv").textContent = profile.name.charAt(0).toUpperCase();
     $("profUnbeaten").hidden = !profile.unbeaten;
     $("profSub").textContent = games ? games + (games === 1 ? " race played" : " races played") : "No races yet. Tap a length below to get started.";
+    $("recPoints").textContent = profile.points || 0;
     $("recWins").textContent = profile.wins;
     $("recLosses").textContent = profile.losses;
     $("recRate").textContent = games ? profile.winRate + "%" : "-";
@@ -1089,7 +1262,7 @@
   function recLine(p) {
     const g = p.wins + p.losses;
     if (!g) return "New player";
-    return p.wins + "W " + p.losses + "L" + (p.streak >= 2 ? " \u00b7 " + p.streak + " in a row" : "") + (p.bestWpm ? " \u00b7 best " + p.bestWpm + " WPM" : "");
+    return (p.points || 0) + " pts \u00b7 " + p.wins + "W " + p.losses + "L" + (p.streak >= 2 ? " \u00b7 " + p.streak + " in a row" : "") + (p.bestWpm ? " \u00b7 best " + p.bestWpm + " WPM" : "");
   }
   function mkBtn(label, cls, fn) {
     const b = h("button", "btn sm " + cls, label);
@@ -1117,6 +1290,7 @@
   }
 
   function renderArena() {
+    renderLive();
     const mine = lobbyData.mine;
     document.querySelectorAll("[data-len]").forEach((b) => {
       const on = !!mine && b.dataset.len === mine.length;
@@ -1159,6 +1333,138 @@
     });
   }
 
+  // ----- Live matches -----
+  function renderLive() {
+    const live = lobbyData.live || [];
+    $("livePanel").hidden = !live.length;
+    const list = $("liveList");
+    list.replaceChildren();
+    live.forEach((g) => {
+      const li = h("li", "row");
+      li.appendChild(h("div", "avatar vs", g.mode === "party" ? String(g.names.length) : "vs"));
+      const mid = h("div");
+      mid.style.minWidth = "0";
+      const nm = h("div", "nm");
+      const title = g.mode === "party"
+        ? "Group race: " + g.names.slice(0, 3).join(", ") + (g.names.length > 3 ? " +" + (g.names.length - 3) : "")
+        : g.names.join(" vs ");
+      nm.appendChild(h("span", "nmt", title));
+      nm.appendChild(h("span", "chip", g.length));
+      mid.appendChild(nm);
+      mid.appendChild(h("div", "meta", (g.state === "countdown" ? "Starting now" : "Racing now") + (g.watching ? " \u00b7 " + g.watching + " watching" : "")));
+      li.appendChild(mid);
+      const box = h("div", "btns");
+      box.appendChild(mkBtn("Watch", "btn-primary", () => { showLobbyError(""); send({ type: "watch", code: g.code }); }));
+      li.appendChild(box);
+      list.appendChild(li);
+    });
+  }
+
+  // ----- Watching -----
+  let watchLanes = {}, watch = null, watchTimer = null;
+  function watchStat() {
+    if (!watch || !watch.racing) return;
+    const el = (performance.now() - watch.start) / 1000;
+    for (const k in watch.pos) if (watchLanes[k]) watchLanes[k].stat.textContent = wpm(watch.pos[k], el) + " WPM";
+  }
+  function startWatch(m) {
+    clearInterval(watchTimer);
+    watch = { len: m.text.length, mode: m.mode, racing: m.state === "racing", start: performance.now() - (m.elapsed || 0) * 1000, pos: {} };
+    watchLanes = buildLanes($("watchLanes"), m.racers.map((r) => ({ key: r.id, name: r.name })));
+    m.racers.forEach((r) => { watch.pos[r.id] = r.pos || 0; });
+    const names = m.racers.map((r) => r.name);
+    $("watchTitle").textContent = m.mode === "party"
+      ? "Group race: " + (names.length > 4 ? names.slice(0, 4).join(", ") + " +" + (names.length - 4) : names.join(", "))
+      : names.join(" vs ");
+    $("watchSub").textContent = cap(m.length) + " passage \u00b7 round " + m.round + (m.mode === "party" ? " \u00b7 unranked" : "");
+    $("watchNote").textContent = watch.racing ? "Racing live." : "Starting in a few seconds...";
+    setPhase("watch");
+    measure();
+    m.racers.forEach((r) => setLane(watchLanes, r.id, (r.pos || 0) / watch.len));
+    watchTimer = setInterval(watchStat, 500);
+  }
+  function watchResult(m) {
+    if (!watch) return;
+    watch.racing = false;
+    const rows = m.mode === "duel" ? m.racers : m.ranking;
+    rows.forEach((r) => {
+      if (watchLanes[r.id]) {
+        watchLanes[r.id].stat.textContent = r.wpm + " WPM";
+        setLane(watchLanes, r.id, r.percent / 100);
+      }
+    });
+    $("watchNote").textContent = m.mode === "duel"
+      ? m.winner + " won in " + m.seconds + " seconds."
+      : "Finished. " + m.ranking.slice(0, 3).map((r) => ordinal(r.place) + " " + r.name + " (" + r.wpm + " WPM)").join(", ") + ".";
+  }
+  $("watchBackBtn").addEventListener("click", () => {
+    send({ type: "unwatch" });
+    goLobby("");
+  });
+
+  // ----- Group room -----
+  let partyNoteTimer = null;
+  function setPartyNote(t) {
+    const el = $("partyNote");
+    el.textContent = t || "";
+    clearTimeout(partyNoteTimer);
+    if (t) partyNoteTimer = setTimeout(() => { el.textContent = ""; }, 7000);
+  }
+  function renderParty() {
+    const d = partyData;
+    if (!d) return;
+    const link = location.origin + "/?room=" + d.code;
+    $("partyLink").value = link;
+    $("partyWaBtn").href = "https://wa.me/?text=" + encodeURIComponent("Join my group typing race: " + link);
+    $("partyCount").textContent = "(" + d.players.length + " of " + d.max + ")";
+    const n = d.players.length;
+    $("partyHint").textContent = d.youAreHost
+      ? (n < 2 ? "Share the link and wait for your friends. You can start once at least 2 players are in the room." : "Everyone here? Press Start when you are ready. Nobody else can join once the race begins.")
+      : "Waiting for " + (d.host ? d.host.name : "the host") + " to start the race. Stay on this page.";
+    document.querySelectorAll("[data-plen]").forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.plen === d.length ? "true" : "false");
+      b.disabled = !d.youAreHost;
+    });
+    $("partyLen").hidden = !d.youAreHost;
+    $("partyLenNote").textContent = d.youAreHost ? "Passage length. Everyone sees what you pick." : "Passage: " + d.length;
+    const list = $("partyList");
+    list.replaceChildren();
+    d.players.forEach((p) => {
+      const li = h("li", "row" + (profile && p.id === profile.id ? " me" : ""));
+      li.appendChild(h("div", "avatar", p.name.charAt(0).toUpperCase()));
+      const mid = h("div");
+      mid.style.minWidth = "0";
+      const nm = h("div", "nm");
+      nm.appendChild(h("span", "nmt", p.name + (profile && p.id === profile.id ? " (you)" : "")));
+      if (d.host && p.id === d.host.id) nm.appendChild(h("span", "chip", "Host"));
+      mid.appendChild(nm);
+      li.appendChild(mid);
+      li.appendChild(h("div"));
+      list.appendChild(li);
+    });
+    $("partyLast").hidden = !partyLast;
+    const rk = $("partyRank");
+    rk.replaceChildren();
+    (partyLast || []).forEach((r) => {
+      const me = profile && r.id === profile.id;
+      const li = h("li", "row" + (me ? " me" : ""));
+      li.appendChild(h("div", "avatar place" + (r.place <= 3 ? " p" + r.place : ""), String(r.place)));
+      const mid = h("div");
+      mid.style.minWidth = "0";
+      const nm = h("div", "nm");
+      nm.appendChild(h("span", "nmt", r.name + (me ? " (you)" : "")));
+      mid.appendChild(nm);
+      mid.appendChild(h("div", "meta", r.finished ? r.wpm + " WPM \u00b7 finished" : r.wpm + " WPM \u00b7 " + r.percent + "% typed"));
+      li.appendChild(mid);
+      li.appendChild(h("div"));
+      rk.appendChild(li);
+    });
+    const start = $("partyStartBtn");
+    start.hidden = !d.youAreHost;
+    start.disabled = !connected || n < 2;
+    start.textContent = n < 2 ? "Start race (need 2+ players)" : "Start race (" + n + " players)";
+  }
+
   // ----- Tabs and leaderboard -----
   function applyTab() {
     const inviteMode = !!invite;
@@ -1188,7 +1494,7 @@
     if (m.by !== boardBy) return;
     const body = $("boardBody");
     body.replaceChildren();
-    const hot = { wpm: 2, wins: 3, streak: 7 }[boardBy]; // column index (0-based) of the sorted stat
+    const hot = { points: 2, wpm: 3, wins: 4, streak: 8 }[boardBy]; // column index (0-based) of the sorted stat
     const addRow = (r) => {
       const tr = h("tr");
       if (r.me) tr.classList.add("me");
@@ -1196,6 +1502,7 @@
       const cells = [
         String(r.rank),
         r.name + (r.me ? " (you)" : ""),
+        r.points || 0,
         r.bestWpm || "-",
         r.wins,
         r.losses,
@@ -1215,7 +1522,7 @@
       if (r.outside) {
         const gap = h("tr", "gap");
         const td = h("td", "", "...");
-        td.colSpan = 8;
+        td.colSpan = 9;
         gap.appendChild(td);
         body.appendChild(gap);
       }
@@ -1241,6 +1548,23 @@
     Sound.unlock(); showLobbyError(""); setPending();
     const len = lobbyData.mine ? lobbyData.mine.length : LS.get("duelLen", "medium");
     send({ type: "create", length: len });
+  });
+  $("createPartyBtn").addEventListener("click", () => {
+    Sound.unlock(); showLobbyError(""); setPending();
+    const len = lobbyData.mine ? lobbyData.mine.length : LS.get("duelLen", "medium");
+    send({ type: "create_party", length: len });
+  });
+  $("partyStartBtn").addEventListener("click", () => { Sound.unlock(); send({ type: "party_start" }); });
+  document.querySelectorAll("[data-plen]").forEach((b) => b.addEventListener("click", () => {
+    send({ type: "party_length", length: b.dataset.plen });
+  }));
+  $("partyLeaveBtn").addEventListener("click", () => leaveToLobby());
+  $("partyCopyBtn").addEventListener("click", async () => {
+    const input = $("partyLink");
+    const btn = $("partyCopyBtn");
+    try { await navigator.clipboard.writeText(input.value); btn.textContent = "Copied"; }
+    catch { input.select(); btn.textContent = "Press Ctrl+C"; }
+    setTimeout(() => { btn.textContent = "Copy link"; }, 1800);
   });
   $("joinBtn").addEventListener("click", () => {
     Sound.unlock(); showLobbyError(""); setPending();
@@ -1276,15 +1600,17 @@
     send({ type: "rematch" });
     renderRematch();
   });
-  $("lobbyBtn").addEventListener("click", () => {
+  function leaveToLobby() {
     send({ type: "leave" });
+    partyData = null; partyLast = null;
     if (invite) {
       try { history.replaceState(null, "", location.pathname); } catch {}
       invite = "";
       applyTab();
     }
     goLobby("");
-  });
+  }
+  $("lobbyBtn").addEventListener("click", () => leaveToLobby());
 
   $("soundBtn").addEventListener("click", () => {
     const on = Sound.toggle();
@@ -1303,11 +1629,11 @@
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(() => {
-      if (phase === "countdown" || phase === "racing") { measure(); placeCaret(typedLen); }
+      if (phase === "countdown" || phase === "racing" || phase === "watch") { measure(); placeCaret(typedLen); }
     });
   });
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { if (phase === "countdown" || phase === "racing") { measure(); placeCaret(typedLen); } });
+    document.fonts.ready.then(() => { if (phase === "countdown" || phase === "racing" || phase === "watch") { measure(); placeCaret(typedLen); } });
   }
 
   // ---------- Start ----------

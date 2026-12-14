@@ -1,0 +1,18 @@
+[
+  { "name": "Unknown", "bestWpm": 58, "wins": 21, "losses": 4, "streak": 6, "bestStreak": 6 },
+  { "name": "Griffith", "bestWpm": 49, "wins": 15, "losses": 15, "streak": 0, "bestStreak": 3 },
+  { "name": "The Sage", "bestWpm": 46, "wins": 14, "losses": 12, "streak": 0, "bestStreak": 5 },
+  { "name": "Alex Nyanteng", "bestWpm": 55, "wins": 7, "losses": 2, "streak": 1, "bestStreak": 4 },
+  { "name": "SpeedyAma", "bestWpm": 49, "wins": 1, "losses": 0, "streak": 1, "bestStreak": 1 },
+  { "name": "Yrcisney", "bestWpm": 0, "wins": 1, "losses": 6, "streak": 0, "bestStreak": 1 },
+  { "name": "NoOnesPeace", "bestWpm": 24, "wins": 1, "losses": 7, "streak": 0, "bestStreak": 1 },
+  { "name": "anonymous", "bestWpm": 0, "wins": 0, "losses": 1, "streak": 0, "bestStreak": 0 },
+  { "name": "Caleb", "bestWpm": 0, "wins": 0, "losses": 1, "streak": 0, "bestStreak": 0 },
+  { "name": "Callyy", "bestWpm": 0, "wins": 0, "losses": 1, "streak": 0, "bestStreak": 0 },
+  { "name": "Kelvin", "bestWpm": 0, "wins": 0, "losses": 1, "streak": 0, "bestStreak": 0 },
+  { "name": "Shin", "bestWpm": 0, "wins": 0, "losses": 1, "streak": 0, "bestStreak": 0 },
+  { "name": "The Joker", "bestWpm": 0, "wins": 0, "losses": 1, "streak": 0, "bestStreak": 0 },
+  { "name": "Plat5", "bestWpm": 0, "wins": 0, "losses": 2, "streak": 0, "bestStreak": 0 },
+  { "name": "SpeedyAma2", "bestWpm": 53, "wins": 0, "losses": 3, "streak": 0, "bestStreak": 0 },
+  { "name": "LUBEDAN.exe", "bestWpm": 0, "wins": 0, "losses": 3, "streak": 0, "bestStreak": 0 }
+]
